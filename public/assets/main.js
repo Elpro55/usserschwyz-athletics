@@ -273,7 +273,11 @@
     gate.appendChild(el('p', null, 'Die Beiträge kommen direkt von Instagram. Beim Laden erhält Instagram (Meta) deine IP-Adresse.'));
     var btn = el('button', 'btn-solid', 'Instagram-Beiträge laden'); btn.type = 'button';
     btn.addEventListener('click', function () { gate.remove(); loadInsta(g, 0, empty); });
-    gate.appendChild(btn); g.parentNode.insertBefore(gate, g);
+    gate.appendChild(btn);
+    // Erst beim eigenen Server nachfragen, ob überhaupt Beiträge hinterlegt sind
+    fetch('/api/insta').then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; }).then(function (list) {
+      if (list.length) g.parentNode.insertBefore(gate, g); else if (empty) empty.hidden = false;
+    });
   });
 
   // Kennzahlen aus den Athletendaten (Startseite und Partnerseite)
