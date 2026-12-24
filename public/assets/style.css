@@ -1,3 +1,10 @@
+/* Schriften liegen auf dem eigenen Server (keine Verbindung zu Google) */
+@font-face{font-family:'Barlow';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/barlow-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/barlow-condensed-latin-800-normal.woff2) format('woff2')}
 /* Usserschwyz Athletics – gemeinsames Design */
 :root{
   --navy:#14213D; --navy-2:#1F2E50; --navy-3:#2C3D63;
@@ -650,3 +657,22 @@ a.group:hover{background:#A30D26}
 .group-head{grid-column:1/-1;display:flex;align-items:baseline;gap:12px;font-size:34px;font-weight:700;line-height:1;text-transform:uppercase;padding-bottom:12px;border-bottom:2px solid var(--ink);margin-top:28px}
 .group-head:first-child{margin-top:0}
 .group-head span{font-family:var(--body);font-size:15px;font-weight:500;color:var(--label);text-transform:none}
+
+/* Partnerseite: Kennzahlen und Listen */
+.facts-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px;margin:28px 0}
+.facts-row div{border-top:3px solid #C8102E;padding-top:10px}
+.facts-row dt{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:800;font-size:48px;line-height:1;color:#14213D}
+.facts-row dd{margin:6px 0 0;font-size:15px;line-height:1.45;color:#475569}
+.ticks{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:18px}
+.ticks li{display:grid;gap:4px;padding-left:22px;position:relative}
+.ticks li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;background:#C8102E;border-radius:1px}
+.ticks b{font-weight:600;color:#14213D;font-size:17px}
+.ticks span{color:#475569;line-height:1.6}
+.small{font-size:14px}
+.st-body .cover-actions{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 6px}
+.btn-solid{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:3px;font-weight:600;font-size:16px;text-decoration:none;background:#C8102E;color:#fff}
+.btn-solid:hover{background:#A30D26;color:#fff}
+.btn-solid:focus-visible{outline:3px solid #14213D;outline-offset:3px}
+.prose h2{margin-top:6px}
+.prose ul{padding-left:20px;line-height:1.7}
+@media (max-width:520px){.facts-row{grid-template-columns:1fr}}

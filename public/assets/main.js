@@ -10,7 +10,7 @@
   function initials(name) { return name.split(' ').map(function (p) { return p[0]; }).join('').slice(0, 2); }
   function media(src, name, cls) {
     var m = el('div', 'media' + (cls ? ' ' + cls : ''));
-    if (src) { var i = el('img'); i.src = src; i.alt = name || ''; i.loading = 'lazy'; m.appendChild(i); }
+    if (src) { var i = el('img'); i.src = src; i.alt = name ? 'Porträt von ' + name : ''; i.loading = 'lazy'; i.decoding = 'async'; i.width = 560; i.height = 700; m.appendChild(i); }
     else if (name) { m.appendChild(el('span', 'initials', initials(name))); }
     return m;
   }
@@ -19,15 +19,15 @@
 
   // ---------- Kopfzeile ----------
   var NAV = [
-    ['index.html', 'Start', 'start'], ['training.html', 'Training', 'training'],
-    ['athleten.html', 'Athleten', 'athleten'], ['news.html', 'News', 'news'], ['partner.html', 'Partner', 'partner'], ['kontakt.html', 'Kontakt', 'kontakt']
+    ['/', 'Start', 'start'], ['/training', 'Training', 'training'],
+    ['/athleten', 'Athleten', 'athleten'], ['/news', 'News', 'news'], ['/partner', 'Partner', 'partner'], ['/kontakt', 'Kontakt', 'kontakt']
   ];
   var header = document.getElementById('site-header');
   if (header) {
     header.className = 'site';
     header.innerHTML =
       '<div class="wrap"><div class="nav">' +
-      '<a class="brand" href="index.html"><img class="logo" src="assets/logo-160.png" width="48" height="48" alt=""><span><b>Usserschwyz Athletics</b><small>Leichtathletik · Sprint &amp; Sprung</small></span></a>' +
+      '<a class="brand" href="/"><img class="logo" src="assets/logo-160.png" width="48" height="48" alt=""><span><b>Usserschwyz Athletics</b><small>Leichtathletik · Sprint &amp; Sprung</small></span></a>' +
       '<button class="menu-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>' +
       '<nav class="menu" aria-label="Hauptnavigation">' +
       NAV.map(function (n) { return '<a href="' + n[0] + '"' + (n[2] === page ? ' aria-current="page"' : '') + '>' + n[1] + '</a>'; }).join('') +
@@ -39,7 +39,7 @@
   }
 
   // ---------- Seitenkopf: Tartanbahn mit Bahnnummer ----------
-  var LANE = { verein: 1, training: 2, athleten: 3, news: 4, partner: 5, kontakt: 6, impressum: 7, admin: 8 };
+  var LANE = { verein: 1, training: 2, athleten: 3, news: 4, partner: 5, kontakt: 6, impressum: 7, datenschutz: 8, admin: 8 };
   var hero = document.querySelector('.page-hero');
   if (hero && LANE[page]) {
     var n = LANE[page], ns = 'http://www.w3.org/2000/svg';
@@ -103,13 +103,13 @@
     footer.className = 'site';
     footer.innerHTML =
       '<div class="wrap"><div class="foot-grid">' +
-      '<div><a class="brand" href="index.html"><img class="logo" src="assets/logo-160.png" width="48" height="48" alt=""><span><b>Usserschwyz Athletics</b><small>seit 2013</small></span></a>' +
+      '<div><a class="brand" href="/"><img class="logo" src="assets/logo-160.png" width="48" height="48" alt=""><span><b>Usserschwyz Athletics</b><small>seit 2013</small></span></a>' +
       '<p>Trainingsgruppe für leistungsorientierte Leichtathletinnen und Leichtathleten aus Ausserschwyz, in Sprint und Sprung.</p></div>' +
       '<div><h4>Seiten</h4><ul>' + NAV.map(function (n) { return '<li><a href="' + n[0] + '">' + n[1] + '</a></li>'; }).join('') + '</ul></div>' +
       '<div><h4>Training</h4><ul>' + S.training.map(function (d) { return '<li>' + d.day + ' ' + d.time + '</li>'; }).join('') + '</ul></div>' +
       '<div><h4>Folge uns</h4><ul><li><a href="https://www.instagram.com/' + S.contact.instagram + '/" target="_blank" rel="noopener">Instagram @' + S.contact.instagram + '</a></li>' +
-      '<li><a href="kontakt.html">Kontakt</a></li></ul></div>' +
-      '</div><div class="foot-bottom"><span>© ' + new Date().getFullYear() + ' Usserschwyz Athletics</span><span><a href="impressum.html">Impressum</a> · <a href="admin.html">Login</a></span></div></div>';
+      '<li><a href="mailto:' + S.contact.email + '">' + S.contact.email + '</a></li></ul></div>' +
+      '</div><div class="foot-bottom"><span>© ' + new Date().getFullYear() + ' Usserschwyz Athletics</span><span><a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a></span></div></div>';
   }
 
   // ---------- Athleten ----------
@@ -132,7 +132,7 @@
   }
   function athleteCard(a, idx, asLink) {
     var b = el(asLink ? 'a' : 'button', 'athlete');
-    if (asLink) b.href = 'athleten.html#' + slug(a.name); else b.type = 'button';
+    if (asLink) b.href = '/athleten#' + slug(a.name); else b.type = 'button';
     b.appendChild(a.photo ? media(a.photo, a.name) : pbTile(a));
     var info = el('div', 'a-info');
     info.appendChild(el('h3', null, a.name));
@@ -169,6 +169,15 @@
     modal.querySelector('.close').addEventListener('click', closeProfile);
     modal.addEventListener('click', function (e) { if (e.target === modal) closeProfile(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) closeProfile(); });
+    // Fokus bleibt im offenen Profil
+    modal.addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab') return;
+      var f = Array.prototype.filter.call(modal.querySelectorAll('button, a[href]'), function (x) { return !x.closest('[hidden]') && x.offsetParent !== null; });
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
   }
   var current = -1;
   function step(dir) {
@@ -279,6 +288,23 @@
   });
   fill('home-insta', function (g) { loadInsta(g, 3, null); });
   fill('athlete-count', function (n) { n.textContent = S.athletes.length; });
+  // Kennzahlen aus den Athletendaten (Startseite und Partnerseite)
+  function stats() {
+    var medals = 0, em = 0, clubs = {};
+    S.athletes.forEach(function (a) {
+      clubs[a.club] = 1;
+      (a.wins || []).forEach(function (w) {
+        var ev = w[1] || '', r = w[2] || '';
+        if (/^Schweizer (Hallen)?[Mm]eisterschaft/.test(ev) && /(Gold|Silber|Bronze)/.test(r)) {
+          var m = r.match(/^(\d+)×/); medals += m ? parseInt(m[1], 10) : 1;
+        }
+        if (/^Europameisterschaft/.test(ev)) em++;
+      });
+    });
+    return { medals: medals, em: em, athletes: S.athletes.length, clubs: Object.keys(clubs).length };
+  }
+  document.querySelectorAll('[data-stat]').forEach(function (n) { var v = stats()[n.getAttribute('data-stat')]; if (v != null) n.textContent = v; });
+
   fill('contact-email', function (n) { n.textContent = S.contact.email; n.href = 'mailto:' + S.contact.email; });
 
   // Termine (Startseite): aus dem Admin-Bereich plus data.js
@@ -303,6 +329,7 @@
       });
       var empty = document.getElementById('events-empty'); if (empty) empty.hidden = list.length > 0;
       tb.closest('.table-scroll').hidden = !list.length;
+      var sec = document.getElementById('termine'); if (sec) sec.hidden = !list.length;
       observe(tb);
     }
     render(S.events || []);
@@ -347,7 +374,7 @@
     S.athletes.forEach(function (a, i) {
       if (!a.pbs || !a.pbs[0]) return;
       var tr = el('tr');
-      var td = el('td'); var b = el('a', null, a.name); b.href = 'athleten.html#' + slug(a.name); td.appendChild(b); td.appendChild(el('div', 'sub', a.club)); tr.appendChild(td);
+      var td = el('td'); var b = el('a', null, a.name); b.href = '/athleten#' + slug(a.name); td.appendChild(b); td.appendChild(el('div', 'sub', a.club)); tr.appendChild(td);
       tr.appendChild(el('td', null, a.pbs[0][0])); tr.appendChild(el('td', 'num', a.pbs[0][1]));
       tb.appendChild(tr);
     });

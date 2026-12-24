@@ -11,13 +11,12 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="preload" href="/assets/fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
 </head>
 <body data-page="admin">
-<header id="site-header"></header>
+<header id="site-header" class="site"><div class="wrap"><div class="nav"><a class="brand" href="/"><img class="logo" src="/assets/logo-160.png" width="48" height="48" alt=""><span><b>Usserschwyz Athletics</b><small>Leichtathletik · Sprint &amp; Sprung</small></span></a><button class="menu-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav class="menu" aria-label="Hauptnavigation"><a href="/">Start</a><a href="/training">Training</a><a href="/athleten">Athleten</a><a href="/news">News</a><a href="/partner">Partner</a><a href="/kontakt">Kontakt</a></nav></div></div></header>
 
 <main>
   <section class="page-hero">
@@ -125,9 +124,9 @@
   </section>
 </main>
 
-<footer id="site-footer"></footer>
-<script src="data.js"></script>
-<script src="assets/main.js"></script>
+<footer id="site-footer" class="site"><div class="wrap"><div class="foot-grid"><div><a class="brand" href="/"><img class="logo" src="/assets/logo-160.png" width="48" height="48" alt=""><span><b>Usserschwyz Athletics</b><small>seit 2013</small></span></a><p>Trainingsgruppe für leistungsorientierte Leichtathletinnen und Leichtathleten aus Ausserschwyz, in Sprint und Sprung.</p></div><div><h4>Seiten</h4><ul><li><a href="/">Start</a></li><li><a href="/training">Training</a></li><li><a href="/athleten">Athleten</a></li><li><a href="/news">News</a></li><li><a href="/partner">Partner</a></li><li><a href="/kontakt">Kontakt</a></li></ul></div><div><h4>Training</h4><ul><li>Montag 18:00–20:00</li><li>Mittwoch 18:00–20:00</li><li>Samstag 10:30–13:00</li></ul></div><div><h4>Folge uns</h4><ul><li><a href="https://www.instagram.com/ua_sprint_team/" target="_blank" rel="noopener">Instagram @ua_sprint_team</a></li><li><a href="mailto:kontakt@usserschwyz-athletics.com">kontakt@usserschwyz-athletics.com</a></li></ul></div></div><div class="foot-bottom"><span>© 2026 Usserschwyz Athletics</span><span><a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a></span></div></div></footer>
+<script src="/data.js"></script>
+<script src="/assets/main.js"></script>
 <script>
 (function () {
   var KEY = 'ua_admin_token';
