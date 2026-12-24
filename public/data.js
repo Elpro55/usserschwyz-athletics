@@ -62,7 +62,8 @@ window.SITE = {
       wins: [
         [2026, 'Europameisterschaft U18, Rieti', 'Teilnahme'],
         [2026, 'Schweizer Meisterschaft U18', 'Bronze, 400 m'],
-        [2025, 'Schweizer Meisterschaft U16', '2× Gold, 600 m'],
+        [2025, 'Schweizer Meisterschaft U16', 'Gold, 600 m'],
+        [2024, 'Schweizer Meisterschaft U16', 'Gold, 600 m'],
         [2024, 'Schweizer Hallenmeisterschaft U16', 'Bronze, 1000 m'],
         [null, 'Kantonalrekorde', 'in mehreren Disziplinen']
       ],
@@ -108,7 +109,7 @@ window.SITE = {
       pbs: [['Hochsprung', '1.80 m']],
       wins: [
         [2026, 'Hochdorfer Mehrkampfmeisterschaft', '2. Rang, Fünfkampf'],
-        [2026, 'EKM', '3. Rang, Hochsprung'],
+        [2026, 'Einkampfmeisterschaft', '3. Rang, Hochsprung'],
         [2026, 'Bettagsmeeting Zug', '2. Rang, Hochsprung'],
         [2026, 'Regionalkader', 'Mitglied']
       ],
