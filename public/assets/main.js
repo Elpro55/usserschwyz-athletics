@@ -10,7 +10,7 @@
   function initials(name) { return name.split(' ').map(function (p) { return p[0]; }).join('').slice(0, 2); }
   function media(src, name, cls) {
     var m = el('div', 'media' + (cls ? ' ' + cls : ''));
-    if (src) { var i = el('img'); i.src = src; i.alt = name ? 'Porträt von ' + name : ''; i.loading = 'lazy'; i.decoding = 'async'; i.width = 560; i.height = 700; m.appendChild(i); }
+    if (src) { var i = el('img'); i.src = /^(\/|https?:|data:)/.test(src) ? src : '/' + src; i.alt = name ? 'Porträt von ' + name : ''; i.loading = 'lazy'; i.decoding = 'async'; i.width = 560; i.height = 700; m.appendChild(i); }
     else if (name) { m.appendChild(el('span', 'initials', initials(name))); }
     return m;
   }
@@ -27,7 +27,7 @@
     header.className = 'site';
     header.innerHTML =
       '<div class="wrap"><div class="nav">' +
-      '<a class="brand" href="/"><img class="logo" src="assets/logo-160.png" width="48" height="48" alt=""><span><b>Usserschwyz Athletics</b><small>Leichtathletik · Sprint &amp; Sprung</small></span></a>' +
+      '<a class="brand" href="/"><img class="logo" src="/assets/logo-160.png" width="48" height="48" alt=""><span><b>Usserschwyz Athletics</b><small>Leichtathletik · Sprint &amp; Sprung</small></span></a>' +
       '<button class="menu-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>' +
       '<nav class="menu" aria-label="Hauptnavigation">' +
       NAV.map(function (n) { return '<a href="' + n[0] + '"' + (n[2] === page ? ' aria-current="page"' : '') + '>' + n[1] + '</a>'; }).join('') +
@@ -103,11 +103,11 @@
     footer.className = 'site';
     footer.innerHTML =
       '<div class="wrap"><div class="foot-grid">' +
-      '<div><a class="brand" href="/"><img class="logo" src="assets/logo-160.png" width="48" height="48" alt=""><span><b>Usserschwyz Athletics</b><small>seit 2013</small></span></a>' +
+      '<div><a class="brand" href="/"><img class="logo" src="/assets/logo-160.png" width="48" height="48" alt=""><span><b>Usserschwyz Athletics</b><small>seit 2013</small></span></a>' +
       '<p>Trainingsgruppe für leistungsorientierte Leichtathletinnen und Leichtathleten aus Ausserschwyz, in Sprint und Sprung.</p></div>' +
-      '<div><h4>Seiten</h4><ul>' + NAV.map(function (n) { return '<li><a href="' + n[0] + '">' + n[1] + '</a></li>'; }).join('') + '</ul></div>' +
-      '<div><h4>Training</h4><ul>' + S.training.map(function (d) { return '<li>' + d.day + ' ' + d.time + '</li>'; }).join('') + '</ul></div>' +
-      '<div><h4>Folge uns</h4><ul><li><a href="https://www.instagram.com/' + S.contact.instagram + '/" target="_blank" rel="noopener">Instagram @' + S.contact.instagram + '</a></li>' +
+      '<div><h2 class="foot-h">Seiten</h2><ul>' + NAV.map(function (n) { return '<li><a href="' + n[0] + '">' + n[1] + '</a></li>'; }).join('') + '</ul></div>' +
+      '<div><h2 class="foot-h">Training</h2><ul>' + S.training.map(function (d) { return '<li>' + d.day + ' ' + d.time + '</li>'; }).join('') + '</ul></div>' +
+      '<div><h2 class="foot-h">Folge uns</h2><ul><li><a href="https://www.instagram.com/' + S.contact.instagram + '/" target="_blank" rel="noopener">Instagram @' + S.contact.instagram + '</a></li>' +
       '<li><a href="mailto:' + S.contact.email + '">' + S.contact.email + '</a></li></ul></div>' +
       '</div><div class="foot-bottom"><span>© ' + new Date().getFullYear() + ' Usserschwyz Athletics</span><span><a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a></span></div></div>';
   }
@@ -132,7 +132,7 @@
   }
   function athleteCard(a, idx, asLink) {
     var b = el(asLink ? 'a' : 'button', 'athlete');
-    if (asLink) b.href = '/athleten#' + slug(a.name); else b.type = 'button';
+    if (asLink) b.href = '/athleten/' + slug(a.name); else b.type = 'button';
     b.appendChild(a.photo ? media(a.photo, a.name) : pbTile(a));
     var info = el('div', 'a-info');
     info.appendChild(el('h3', null, a.name));
@@ -157,6 +157,7 @@
       '<div class="block"><span class="lbl">Bestleistungen</span><div class="pb-table" id="d-pbs"></div></div>' +
       '<div class="block" id="d-wins-b" hidden><span class="lbl">Erfolge</span><div class="res-table" id="d-wins"></div></div>' +
       '<a class="wa-btn" id="d-wa" target="_blank" rel="noopener" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>Profil auf World Athletics</a>' +
+      '<a class="d-page" id="d-page" href="#">Eigene Profilseite</a>' +
       '<div class="d-nav"><button type="button" id="d-prev">Zurück</button><span id="d-pos"></span><button type="button" id="d-next">Weiter</button></div>' +
       '</div></div>';
     document.body.appendChild(modal);
@@ -209,6 +210,7 @@
       wl.appendChild(r);
     });
     modal.querySelector('#d-wins-b').hidden = !(a.wins && a.wins.length);
+    modal.querySelector('#d-page').href = '/athleten/' + slug(a.name);
     var wa = modal.querySelector('#d-wa');
     if (a.wa) { wa.href = 'https://worldathletics.org/athletes/switzerland/' + a.wa; wa.hidden = false; } else wa.hidden = true;
     var wasOpen = !modal.hidden;
@@ -263,31 +265,17 @@
   // ---------- Seiteninhalte ----------
   function fill(id, fn) { var n = document.getElementById(id); if (n) fn(n); }
 
-  fill('home-news', function (g) { loadNews(g, 3, null, document.getElementById('home-news-section')); });
   fill('all-news', function (g) { loadNews(g, 0, document.getElementById('news-empty')); });
+  // Instagram lädt erst nach einem Klick (keine Verbindung zu Meta beim Seitenaufruf)
   fill('insta-feed', function (g) {
     var empty = document.getElementById('insta-empty');
-    if (!S.instagramFeedUrl) { loadInsta(g, 0, empty); return; }
-    // Live-Feed (behold.so): alle neuen Posts erscheinen automatisch
-    fetch(S.instagramFeedUrl).then(function (r) { return r.json(); }).then(function (data) {
-      var posts = Array.isArray(data) ? data : (data.posts || []);
-      if (!posts.length) throw new Error('leer');
-      g.className = 'insta-live'; g.innerHTML = '';
-      posts.slice(0, 12).forEach(function (p, i) {
-        var a = el('a'); a.href = p.permalink; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('data-reveal', '');
-        a.style.setProperty('--d', (i % 4) * 70 + 'ms');
-        var src = (p.sizes && p.sizes.medium && p.sizes.medium.mediaUrl) || p.thumbnailUrl || p.mediaUrl;
-        var im = el('img'); im.src = src; im.loading = 'lazy'; im.alt = (p.prunedCaption || p.caption || 'Instagram-Post').slice(0, 120);
-        a.appendChild(im);
-        if (p.mediaType === 'VIDEO') a.appendChild(el('span', 'insta-badge', 'Video'));
-        g.appendChild(a);
-      });
-      if (empty) empty.hidden = true;
-      observe(g);
-    }).catch(function () { loadInsta(g, 0, empty); });
+    var gate = el('div', 'insta-gate');
+    gate.appendChild(el('p', null, 'Die Beiträge kommen direkt von Instagram. Beim Laden erhält Instagram (Meta) deine IP-Adresse.'));
+    var btn = el('button', 'btn-solid', 'Instagram-Beiträge laden'); btn.type = 'button';
+    btn.addEventListener('click', function () { gate.remove(); loadInsta(g, 0, empty); });
+    gate.appendChild(btn); g.parentNode.insertBefore(gate, g);
   });
-  fill('home-insta', function (g) { loadInsta(g, 3, null); });
-  fill('athlete-count', function (n) { n.textContent = S.athletes.length; });
+
   // Kennzahlen aus den Athletendaten (Startseite und Partnerseite)
   function stats() {
     var medals = 0, em = 0, clubs = {};
@@ -330,6 +318,13 @@
       var empty = document.getElementById('events-empty'); if (empty) empty.hidden = list.length > 0;
       tb.closest('.table-scroll').hidden = !list.length;
       var sec = document.getElementById('termine'); if (sec) sec.hidden = !list.length;
+      // Termine als strukturierte Daten für Google
+      var old = document.getElementById('events-ld'); if (old) old.remove();
+      if (list.length) {
+        var ld = el('script'); ld.type = 'application/ld+json'; ld.id = 'events-ld';
+        ld.textContent = JSON.stringify(list.map(function (e) { var o = { '@context': 'https://schema.org', '@type': 'SportsEvent', name: e.title, startDate: e.from, organizer: { '@id': 'https://usserschwyz-athletics.com/#club' } }; if (e.to) o.endDate = e.to; if (e.place) o.location = { '@type': 'Place', name: e.place, address: e.place }; return o; }));
+        document.head.appendChild(ld);
+      }
       observe(tb);
     }
     render(S.events || []);
@@ -339,6 +334,9 @@
 
   // Trainingstabelle und nächstes Training
   var DAYNUM = { Sonntag: 0, Montag: 1, Dienstag: 2, Mittwoch: 3, Donnerstag: 4, Freitag: 5, Samstag: 6 };
+  // Pausen und Feiertage aus data.js: [{ from: '2026-12-21', to: '2027-01-04', label: 'Weihnachtspause' }]
+  function iso(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function inBreak(d) { var k = iso(d); return (S.breaks || []).filter(function (b) { return k >= b.from && k <= (b.to || b.from); })[0]; }
   function nextTraining() {
     var now = new Date(), best = null;
     S.training.forEach(function (d) {
@@ -347,7 +345,7 @@
         var c = new Date(now); c.setDate(now.getDate() + add);
         if (c.getDay() !== DAYNUM[d.day]) continue;
         c.setHours(parseInt(hm[0], 10), parseInt(hm[1], 10), 0, 0);
-        if (c < now) continue;
+        if (c < now || inBreak(c)) continue;
         if (!best || c < best.when) best = { when: c, d: d, add: add };
         break;
       }
@@ -355,11 +353,14 @@
     return best;
   }
   fill('next-training', function (box) {
+    var pause = inBreak(new Date());
     var n = nextTraining(); if (!n) { box.hidden = true; return; }
+    if (pause) box.querySelector('.k').textContent = (pause.label || 'Trainingspause') + ' bis ' + fmtDate(pause.to || pause.from) + '. Danach:';
     box.querySelector('.v').textContent = (n.add === 0 ? 'Heute' : n.add === 1 ? 'Morgen' : n.d.day) + ', ' + n.d.time.split(/[–-]/)[0] + ' Uhr';
     box.querySelector('.p').textContent = n.d.place;
   });
   fill('training-table', function (tb) {
+    tb.innerHTML = '';
     var today = new Date().getDay();
     S.training.forEach(function (d) {
       var tr = el('tr'); if (DAYNUM[d.day] === today) tr.className = 'today';
@@ -370,28 +371,10 @@
       tb.appendChild(tr);
     });
   });
-  fill('marks-table', function (tb) {
-    S.athletes.forEach(function (a, i) {
-      if (!a.pbs || !a.pbs[0]) return;
-      var tr = el('tr');
-      var td = el('td'); var b = el('a', null, a.name); b.href = '/athleten#' + slug(a.name); td.appendChild(b); td.appendChild(el('div', 'sub', a.club)); tr.appendChild(td);
-      tr.appendChild(el('td', null, a.pbs[0][0])); tr.appendChild(el('td', 'num', a.pbs[0][1]));
-      tb.appendChild(tr);
-    });
-  });
 
-  fill('training-days', function (g) {
-    S.training.forEach(function (d) {
-      var c = el('div', 'day'); c.setAttribute('data-reveal', '');
-      c.appendChild(el('span', 'd', d.day)); c.appendChild(el('span', 't', d.time)); c.appendChild(el('span', 'p', d.place)); g.appendChild(c);
-    });
-  });
-  fill('trainers', function (g) {
-    S.trainers.forEach(function (p) {
-      var c = el('div', 'person'); c.setAttribute('data-reveal', ''); c.appendChild(media(p.photo, p.name));
-      var t = el('div'); t.appendChild(el('h3', null, p.name)); t.appendChild(el('p', 'muted', p.role)); c.appendChild(t); g.appendChild(c);
-    });
-  });
+
+
+
 
   fill('all-athletes', function (g) {
     var chips = document.getElementById('group-chips'), search = document.getElementById('athlete-search'), empty = document.getElementById('athlete-empty');
@@ -429,56 +412,7 @@
     if (hi >= 0) openProfile(hi, null);
   });
 
-  // ---------- Scroll-Animationen ----------
-  var io = null;
-  if (!reduceMotion && 'IntersectionObserver' in window) {
-    document.documentElement.classList.add('anim');
-    io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-  }
-  function observe(root) {
-    var nodes = (root || document).querySelectorAll('[data-reveal]:not(.in)');
-    if (!io) { nodes.forEach(function (n) { n.classList.add('in'); }); return; }
-    // Geschwister gestaffelt einblenden
-    nodes.forEach(function (n) {
-      if (!n.style.getPropertyValue('--d') && n.parentElement) {
-        var sib = Array.prototype.filter.call(n.parentElement.children, function (c) { return c.hasAttribute('data-reveal'); });
-        n.style.setProperty('--d', Math.min(sib.indexOf(n), 5) * 80 + 'ms');
-      }
-      io.observe(n);
-    });
-  }
+  // Ruhige Seite: Inhalte sind sofort sichtbar
+  function observe(root) { (root || document).querySelectorAll('[data-reveal]:not(.in)').forEach(function (n) { n.classList.add('in'); }); }
   observe(document);
-
-  // Zahlen hochzählen
-  function countUp(node) {
-    var target = parseInt(node.getAttribute('data-count'), 10), pre = node.getAttribute('data-prefix') || '', suf = node.getAttribute('data-suffix') || '';
-    if (reduceMotion || !target) { node.textContent = pre + target + suf; return; }
-    var start = null, dur = 1200, from = target > 100 ? target - 40 : 0;
-    function step(ts) {
-      if (!start) start = ts;
-      var p = Math.min((ts - start) / dur, 1), e = 1 - Math.pow(1 - p, 3);
-      node.textContent = pre + Math.round(from + (target - from) * e) + suf;
-      if (p < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-  var counters = document.querySelectorAll('[data-count]');
-  if (counters.length) {
-    if (io) {
-      var cio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { countUp(e.target); cio.unobserve(e.target); } }); }, { threshold: 0.6 });
-      counters.forEach(function (c) { cio.observe(c); });
-    } else counters.forEach(countUp);
-  }
-
-  // Bahnlinien im Kopfbereich bewegen sich leicht beim Scrollen
-  var lanes = document.querySelector('.lanes');
-  if (lanes && !reduceMotion) {
-    var ticking = false;
-    window.addEventListener('scroll', function () {
-      if (ticking) return; ticking = true;
-      requestAnimationFrame(function () { lanes.style.transform = 'translate3d(' + (-window.scrollY * 0.25) + 'px,' + (window.scrollY * 0.12) + 'px,0)'; ticking = false; });
-    }, { passive: true });
-  }
 })();

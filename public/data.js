@@ -46,6 +46,11 @@ window.SITE = {
     { day: 'Samstag', time: '10:30–13:00', place: 'Alte Kanti, Pfäffikon' }
   ],
 
+  // Trainingspausen und Feiertage: An diesen Tagen zeigt die Seite kein «Nächstes Training».
+  // Beispiel: { from: '2026-12-24', to: '2027-01-04', label: 'Weihnachtspause' }
+  breaks: [
+  ],
+
   // Termine werden im Admin-Bereich (/admin.html) erfasst. Hier nur als Reserve.
   events: [
   ],

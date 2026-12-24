@@ -26,3 +26,12 @@ Jeder Push auf `main` wird von Cloudflare automatisch gebaut und veröffentlicht
 2. In `wrangler.jsonc` den Block `kv_namespaces` mit dieser ID eintragen.
 3. Im Worker → Settings → Variables and Secrets → Secret `ADMIN_PASSWORD` setzen.
 4. Danach unter `/admin.html` anmelden.
+
+## Nach jeder Änderung an data.js
+
+```
+node tools/check-data.mjs   # prüft das Format
+node tools/build.mjs        # baut Profilseiten /athleten/vorname-nachname, Karten, Trainingstabelle, Sitemap
+```
+
+Trainingspausen und Feiertage stehen in `data.js` unter `breaks`. An diesen Tagen zeigt die Seite kein «Nächstes Training».
