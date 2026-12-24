@@ -676,3 +676,14 @@ a.group:hover{background:#A30D26}
 .prose h2{margin-top:6px}
 .prose ul{padding-left:20px;line-height:1.7}
 @media (max-width:520px){.facts-row{grid-template-columns:1fr}}
+
+/* Trainerkarte */
+.coach{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:36px;align-items:start}
+.coach img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:var(--radius,4px);display:block}
+.coach h3{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:800;font-size:34px;line-height:1;text-transform:uppercase;color:#14213D}
+.coach-role{margin:6px 0 16px;color:#C8102E;font-weight:600}
+.coach-body>p{max-width:62ch;line-height:1.7;color:#334155}
+.coach-facts{display:grid;gap:14px;margin:22px 0 0;max-width:62ch}
+.coach-facts dt{font-weight:600;color:#14213D;font-size:15px}
+.coach-facts dd{margin:2px 0 0;color:#475569;line-height:1.6}
+@media (max-width:700px){.coach{grid-template-columns:1fr;gap:20px}.coach img{max-width:280px}}

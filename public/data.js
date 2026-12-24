@@ -36,7 +36,7 @@ window.SITE = {
   },
 
   trainers: [
-    { name: 'Arsene Formaz', role: 'Sprung' }
+    { name: 'Arsène Formaz', role: 'Sprung', photo: 'img/arsene-formaz.jpg', since: 2014 }
   ],
 
   // map (optional): Suchbegriff für den Kartenlink neben dem Ort
@@ -111,7 +111,12 @@ window.SITE = {
     { name: 'Gian Cavegn', club: 'STV Wollerau-Bäch', groups: ['Sprint'], wa: 'gian-cavegn-15238136',
       pbs: [['100 m', '11.17']] },
     { name: 'Matteo Faggi', club: 'STV Wollerau-Bäch', groups: ['Sprint'], wa: 'matteo-faggi-15331627',
-      pbs: [['200 m', '23.15'], ['100 m', '11.51']] },
+      photo: 'img/matteo-faggi.jpg',
+      pbs: [['200 m', '23.03'], ['100 m', '11.49']],
+      wins: [
+        [2026, 'Schweizer Meisterschaft U23', 'Qualifikation, 200 m']
+      ],
+      bio: 'Ich mache seit einem Jahr Leichtathletik. Mir gefällt der Wettkampf: mich mit anderen zu messen, im Rennen alles herauszuholen und zu sehen, wie ich durch hartes Training schneller werde. Mein nächstes Ziel ist die Limite für die Schweizer Meisterschaft der Aktiven.' },
     { name: 'Lia Flattich', club: 'TV Pfäffikon', groups: ['Sprint'], wa: 'lia-flattich-14709244',
       pbs: [['400 m Hürden', '1:01.29'], ['400 m', '56.50'], ['100 m', '12.22']] },
     { name: 'Miro Flattich', club: 'TV Pfäffikon', groups: ['Sprint'], wa: 'miro-joel-flattich-14810916',
