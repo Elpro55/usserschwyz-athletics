@@ -337,8 +337,8 @@ a.athlete{text-decoration:none;color:inherit}
    Anzeigetafeln), Barlow für Text. Weiss, Marineblau, Tartanrot.
    --------------------------------------------------------------- */
 :root{
-  --display:'Barlow Condensed','Arial Narrow',system-ui,sans-serif;
-  --body:'Barlow',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --display:'Barlow Condensed','BC Ersatz','Arial Narrow',system-ui,sans-serif;
+  --body:'Barlow','Barlow Ersatz',system-ui,-apple-system,'Segoe UI',sans-serif;
   --line:#DADDE3; --soft:#F2F3F5;
 }
 body{background:#fff;font-size:17px;line-height:1.6}
@@ -440,14 +440,14 @@ footer.site{font-size:15px}
 .st-body{display:flex;flex-direction:column;gap:18px;max-width:720px}
 .st-body .lead{max-width:68ch}
 .train-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px 72px;align-items:start}
-.train-grid .h2s{margin-bottom:18px}
+.train-grid>div>.h2s,.train-grid aside>.h2s{margin-bottom:18px}
 .train-grid aside .groups{grid-template-columns:1fr;max-width:none}
 .train-grid aside .next{margin-bottom:40px}
 .train-grid .note{margin-top:18px}
 @media (max-width:860px){
   .split-text,.train-grid{grid-template-columns:1fr}
-  .train-grid aside{order:-1}
-  .train-grid aside .h2s,.train-grid aside .groups{display:none}
+  .train-grid aside{display:contents}
+  .train-grid aside .next{order:-1}.train-grid aside>.h2s{margin-bottom:-26px}
   .train-grid aside .next{margin-bottom:0}
 }
 .brand b{white-space:nowrap}
@@ -495,7 +495,7 @@ a.group:hover{background:#A30D26}
 /* Trainerkarte */
 .coach{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:36px;align-items:start}
 .coach img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:var(--radius,4px);display:block}
-.coach h3{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:800;font-size:34px;line-height:1;text-transform:uppercase;color:#14213D}
+.coach h3{font-family:'Barlow Condensed','BC Ersatz','Arial Narrow',sans-serif;font-weight:800;font-size:34px;line-height:1;text-transform:uppercase;color:#14213D}
 .coach-role{margin:6px 0 16px;color:#C8102E;font-weight:600}
 .coach-body>p{max-width:62ch;line-height:1.7;color:#334155}
 .coach-facts{display:grid;gap:14px;margin:22px 0 0;max-width:62ch}
@@ -522,13 +522,13 @@ a.group:hover{background:#A30D26}
 .profile.nophoto{grid-template-columns:minmax(0,1fr);max-width:760px}
 .profile-photo{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:4px;display:block}
 .profile-group{margin:0;color:#C8102E;font-weight:600}
-.profile h1{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:800;font-size:clamp(44px,6vw,76px);line-height:.92;text-transform:uppercase;color:#14213D;margin:6px 0 8px}
+.profile h1{font-family:'Barlow Condensed','BC Ersatz','Arial Narrow',sans-serif;font-weight:800;font-size:clamp(44px,6vw,76px);line-height:.92;text-transform:uppercase;color:#14213D;margin:6px 0 8px}
 .profile-club{margin:0 0 22px;color:#475569;font-size:17px}
 .profile .block{margin-top:26px}
 .profile .lbl{font-family:var(--display);font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:#14213D;margin:0 0 6px}
 .profile .wa-btn{margin-top:26px}
 .profile-nav{display:flex;justify-content:space-between;gap:16px;margin-top:48px;padding-top:18px;border-top:2px solid #14213D}
-.profile-nav a{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:#14213D;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:20px;text-transform:uppercase}
+.profile-nav a{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:#14213D;font-family:'Barlow Condensed','BC Ersatz','Arial Narrow',sans-serif;font-weight:700;font-size:20px;text-transform:uppercase}
 .profile-nav a[rel=next]{text-align:right}
 .profile-nav span{font-family:Barlow,sans-serif;font-size:13px;font-weight:500;text-transform:none;color:#64748B}
 @media (max-width:760px){.profile{grid-template-columns:1fr;gap:24px}.profile-photo{max-width:420px}}
@@ -558,3 +558,13 @@ a.group:hover{background:#A30D26}
 .profile-mark b{font-family:var(--display);font-weight:800;font-size:31cqw;line-height:.95;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .profile.nophoto{grid-template-columns:minmax(0,5fr) minmax(0,7fr);max-width:none}
 @media (max-width:760px){.contact,.give-get{grid-template-columns:1fr;gap:32px}.profile.nophoto{grid-template-columns:1fr}.profile-mark{aspect-ratio:16/9;max-width:420px}.profile-mark b{font-size:24cqw}}
+
+/* Ersatzschrift in gleicher Breite, damit beim Laden nichts springt */
+@font-face{font-family:'BC Ersatz';font-weight:600 800;src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold'),local('LiberationSans-Bold');size-adjust:70%}
+@font-face{font-family:'Barlow Ersatz';src:local('Arial'),local('ArialMT'),local('Liberation Sans'),local('LiberationSans');size-adjust:96.2%}
+
+/* Grössere Tippflächen */
+.maplink{display:inline-block;padding:6px 4px;margin:-6px 0 -6px 6px}
+.foot-grid ul{gap:2px}.foot-grid li a{display:inline-block;padding:5px 0}.foot-grid li:not(:has(a)){padding:5px 0}
+.foot-bottom a{display:inline-block;padding:6px 2px}
+@media (max-width:360px){.brand{gap:9px}.brand b{font-size:17px}.brand small{font-size:11px}}

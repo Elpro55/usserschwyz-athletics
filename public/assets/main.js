@@ -19,6 +19,7 @@
       toggle.setAttribute('aria-label', open ? 'Menü schliessen' : 'Menü öffnen');
     };
     toggle.addEventListener('click', function () { setMenu(!menu.classList.contains('open')); });
+    document.addEventListener('click', function (e) { if (menu.classList.contains('open') && !e.target.closest('.nav')) setMenu(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); toggle.focus(); } });
   }
 
@@ -28,7 +29,7 @@
     var chips = Array.prototype.slice.call(document.querySelectorAll('#group-chips .chip'));
     var search = $('athlete-search'), cards = Array.prototype.slice.call(grid.querySelectorAll('.athlete')), heads = Array.prototype.slice.call(grid.querySelectorAll('.group-head'));
     var active = 'alle';
-    var plain = function (s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); };
+    var plain = function (s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\s]/g, ''); };
     var filter = function () {
       var q = plain(search.value.trim()), n = 0, per = {};
       cards.forEach(function (c) {
@@ -55,6 +56,7 @@
     });
     search.addEventListener('input', filter);
     window.addEventListener('hashchange', function () { fromHash(); filter(); });
+    window.addEventListener('pageshow', filter); // nach der Zurück-Taste steht der Suchtext noch im Feld
     fromHash(); filter();
   }
 
@@ -78,10 +80,12 @@
     var n = nextTraining(), pause = inBreak(new Date());
     if (!n) box.hidden = true;
     else {
+      box.querySelector('.k').textContent = 'Nächstes Training';
       if (pause) box.querySelector('.k').textContent = (pause.label || 'Trainingspause') + ' bis ' + longDate(pause.to || pause.from) + ', danach';
       var when = n.add === 0 ? 'Heute' : n.add === 1 ? 'Morgen' : n.add < 7 ? n.d.day : n.d.day + ' ' + n.date.getDate() + '.' + (n.date.getMonth() + 1) + '.';
       box.querySelector('.v').textContent = when + ', ' + n.d.time.split('–')[0] + ' Uhr';
-      box.querySelector('.p').textContent = n.d.place;
+      var su = S.summer, k = toIso(n.date);
+      box.querySelector('.p').textContent = su && k >= su.from && k <= su.to ? su.place : n.d.place;
     }
   }
 

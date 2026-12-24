@@ -46,6 +46,10 @@ window.SITE = {
     { day: 'Samstag', time: '10:30–13:00', place: 'Alte Kanti, Pfäffikon', map: 'Alte Kanti Pfäffikon SZ' }
   ],
 
+  // Sommer: In diesem Zeitraum finden alle Trainings am gleichen Ort statt. Bis die Daten eingetragen sind, gilt immer der Ort oben.
+  // Beispiel: summer: { from: '2027-04-26', to: '2027-10-02', place: 'Chrummen, Freienbach' },
+  summer: null,
+
   // Trainingspausen und Feiertage: An diesen Tagen zeigt die Seite kein «Nächstes Training».
   // Beispiel: { from: '2026-12-24', to: '2027-01-04', label: 'Weihnachtspause' }
   breaks: [

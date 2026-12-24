@@ -33,12 +33,15 @@ function replaceBetween(html, tag, inner) {
 }
 
 // ---------- Athletenkarten ----------
+// Suchtext: Name, Verein und Disziplinen, dazu dasselbe mit ae/oe/ue, damit «Buergi» auch Bürgi findet
+const umlauts = (s) => s.replace(/ä/gi, 'ae').replace(/ö/gi, 'oe').replace(/ü/gi, 'ue');
+const searchText = (a) => { const t = [a.name, a.club, ...(a.pbs || []).map((p) => p[0])].join(' | '); return umlauts(t) === t ? t : t + ' | ' + umlauts(t); };
 function card(a) {
   const media = a.photo
     ? `<div class="media"><img src="/${a.photo}" alt="Porträt von ${esc(a.name)}" width="560" height="700" loading="lazy" decoding="async"></div>`
     : `<div class="media pbtile">${a.pbs?.[0] ? `<span class="pt-d">${esc(a.pbs[0][0])}</span><span class="pt-v">${esc(a.pbs[0][1])}</span>` : `<span class="pt-v">${initials(a.name)}</span>`}</div>`;
   const row = a.pbs?.[a.photo ? 0 : 1];
-  return `<a class="athlete" href="/athleten/${slug(a.name)}" data-group="${slug(a.groups[0])}" data-search="${esc(a.name + ' ' + a.club)}">${media}<div class="a-info"><h3>${esc(a.name)}</h3><span class="club">${esc(a.club)}</span></div>` +
+  return `<a class="athlete" href="/athleten/${slug(a.name)}" data-group="${slug(a.groups[0])}" data-search="${esc(searchText(a))}">${media}<div class="a-info"><h3>${esc(a.name)}</h3><span class="club">${esc(a.club)}</span></div>` +
     (row ? `<div class="pb-main"><span>${esc(row[0])}</span><b>${esc(row[1])}</b></div>` : '') + '</a>';
 }
 const cards = S.groups.map((g) => {
