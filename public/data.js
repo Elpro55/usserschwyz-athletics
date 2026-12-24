@@ -43,7 +43,7 @@ window.SITE = {
   training: [
     { day: 'Montag', time: '18:00–20:00', place: 'Weid, Pfäffikon', map: 'Sportanlage Weid, Pfäffikon SZ' },
     { day: 'Mittwoch', time: '18:00–20:00', place: 'Chrummen', map: 'Sportanlage Chrummen, Freienbach' },
-    { day: 'Samstag', time: '10:30–13:00', place: 'Alte Kanti, Pfäffikon' }
+    { day: 'Samstag', time: '10:30–13:00', place: 'Alte Kanti, Pfäffikon', map: 'Alte Kanti Pfäffikon SZ' }
   ],
 
   // Trainingspausen und Feiertage: An diesen Tagen zeigt die Seite kein «Nächstes Training».

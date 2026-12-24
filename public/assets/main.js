@@ -120,7 +120,7 @@
   function lastName(a) { var p = a.name.trim().split(' '); return p[p.length - 1]; }
   var ORDER = S.athletes.map(function (a, i) { return i; }).sort(function (x, y) {
     var A = S.athletes[x], B = S.athletes[y];
-    return (B.photo ? 1 : 0) - (A.photo ? 1 : 0) || lastName(A).localeCompare(lastName(B), 'de') || A.name.localeCompare(B.name, 'de');
+    return (S.groups || []).indexOf((A.groups || [])[0]) - (S.groups || []).indexOf((B.groups || [])[0]) || (B.photo ? 1 : 0) - (A.photo ? 1 : 0) || lastName(A).localeCompare(lastName(B), 'de') || A.name.localeCompare(B.name, 'de');
   });
   var shown = ORDER.slice(); // was gerade in der Liste sichtbar ist (für Weiter/Zurück im Profil)
   // Ohne Foto zeigt die Kachel die wichtigste Bestleistung statt einer leeren Fläche
@@ -366,7 +366,7 @@
       var tr = el('tr'); if (DAYNUM[d.day] === today) tr.className = 'today';
       tr.appendChild(el('td', null, d.day)); tr.appendChild(el('td', 'num', d.time));
       var pl = el('td', null, d.place);
-      if (d.map) { var ml = el('a', 'maplink', 'Karte'); ml.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(d.map); ml.target = '_blank'; ml.rel = 'noopener'; pl.appendChild(ml); }
+      if (d.map) { var ml = el('a', 'maplink', 'Karte'); ml.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(d.map); ml.target = '_blank'; ml.rel = 'noopener'; ml.setAttribute('aria-label', d.place + ' auf Google Maps'); pl.appendChild(ml); }
       tr.appendChild(pl);
       tb.appendChild(tr);
     });

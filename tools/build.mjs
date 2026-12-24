@@ -20,7 +20,8 @@ const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').
 const slug = (n) => n.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/[éèê]/g, 'e').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const lastName = (a) => a.name.trim().split(' ').pop();
 const initials = (n) => n.split(' ').map((p) => p[0]).join('').slice(0, 2);
-const order = S.athletes.slice().sort((A, B) => (B.photo ? 1 : 0) - (A.photo ? 1 : 0) || lastName(A).localeCompare(lastName(B), 'de') || A.name.localeCompare(B.name, 'de'));
+const gi = (a) => S.groups.indexOf((a.groups || [])[0]);
+const order = S.athletes.slice().sort((A, B) => gi(A) - gi(B) || (B.photo ? 1 : 0) - (A.photo ? 1 : 0) || lastName(A).localeCompare(lastName(B), 'de') || A.name.localeCompare(B.name, 'de'));
 const byGroup = (g) => order.filter((a) => (a.groups || [])[0] === g);
 
 function replaceBetween(html, tag, inner) {
@@ -140,7 +141,7 @@ ath = replaceBetween(ath, 'ATHLETES', cards);
 fs.writeFileSync(ROOT + 'athleten.html', ath);
 
 let tr = fs.readFileSync(ROOT + 'training.html', 'utf8');
-tr = replaceBetween(tr, 'TRAINING', S.training.map((d) => `<tr><td>${d.day}</td><td class="num">${d.time}</td><td>${esc(d.place)}${d.map ? `<a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(d.map)}" target="_blank" rel="noopener">Karte</a>` : ''}</td></tr>`).join(''));
+tr = replaceBetween(tr, 'TRAINING', S.training.map((d) => `<tr><td>${d.day}</td><td class="num">${d.time}</td><td>${esc(d.place)}${d.map ? `<a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(d.map)}" target="_blank" rel="noopener" aria-label="${esc(d.place)} auf Google Maps">Karte</a>` : ''}</td></tr>`).join(''));
 fs.writeFileSync(ROOT + 'training.html', tr);
 
 for (const f of fs.readdirSync(ROOT).filter((f) => f.endsWith('.html'))) {
@@ -150,7 +151,7 @@ for (const f of fs.readdirSync(ROOT).filter((f) => f.endsWith('.html'))) {
 }
 
 // ---------- Sitemap ----------
-const pages = ['', 'training', 'athleten', 'news', 'partner', 'kontakt', 'impressum', 'datenschutz'];
+const pages = ['', 'training', 'athleten', 'news', 'partner', 'kontakt'];
 const urls = pages.map((p) => `${SITE_URL}/${p}`).concat(order.map((a) => `${SITE_URL}/athleten/${slug(a.name)}`));
 fs.writeFileSync(ROOT + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 
