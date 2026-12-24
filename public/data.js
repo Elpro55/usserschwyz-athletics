@@ -61,9 +61,9 @@ window.SITE = {
       pbs: [['400 m', '56.96'], ['800 m', '2:11.48'], ['1000 m', '2:53']],
       wins: [
         [2026, 'Europameisterschaft U18, Rieti', 'Teilnahme'],
-        [null, 'Schweizer Meisterschaft U18', 'Bronze, 400 m'],
-        [null, 'Schweizer Meisterschaft U16', '2× Gold, 600 m'],
-        [null, 'Schweizer Hallenmeisterschaft U16', 'Bronze, 1000 m'],
+        [2026, 'Schweizer Meisterschaft U18', 'Bronze, 400 m'],
+        [2025, 'Schweizer Meisterschaft U16', '2× Gold, 600 m'],
+        [2024, 'Schweizer Hallenmeisterschaft U16', 'Bronze, 1000 m'],
         [null, 'Kantonalrekorde', 'in mehreren Disziplinen']
       ],
       bio: 'Ich mache seit neun Jahren Leichtathletik. Mir macht das Rennen Spass, und ich mag harte Trainings. Nächstes Jahr will ich ein gutes Resultat am EYOF 2027 und Gold an der Schweizer Meisterschaft.' },
@@ -100,7 +100,7 @@ window.SITE = {
       photo: 'img/jana-vogt.jpg',
       pbs: [['Hochsprung', '1.56 m'], ['Weitsprung (UBS Kids Cup)', '4.89 m']],
       wins: [
-        [2026, 'Kantonalrekord U14', '']
+        [2026, 'Kantonalrekord U14 im Hochsprung', '']
       ],
       bio: 'Ich mache seit 2023 Leichtathletik. Die netten Leute, die Bewegung und die verschiedenen Disziplinen gefallen mir sehr. Mein Ziel: mich immer weiter verbessern und den Spass nicht verlieren.' },
     { name: 'Moses Thomas', club: 'TV Küssnacht', groups: ['Sprung'],
@@ -110,7 +110,7 @@ window.SITE = {
         [2026, 'Hochdorfer Mehrkampfmeisterschaft', '2. Rang, Fünfkampf'],
         [2026, 'EKM', '3. Rang, Hochsprung'],
         [2026, 'Bettagsmeeting Zug', '2. Rang, Hochsprung'],
-        [2026, 'Kader', 'Mitglied']
+        [2026, 'Regionalkader', 'Mitglied']
       ],
       bio: 'Ich mache seit 2023 Leichtathletik. Mir gefällt, wie vielfältig die Sportart ist. Mein Ziel ist ein Podest an der SM in den nächsten zwei Saisons.' },
     { name: 'Gian Cavegn', club: 'STV Wollerau-Bäch', groups: ['Sprint'], wa: 'gian-cavegn-15238136',
