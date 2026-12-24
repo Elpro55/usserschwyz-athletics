@@ -2,12 +2,14 @@
 //   - eine eigene Seite pro Athlet: public/athleten/vorname-nachname.html
 //   - die Athletenkarten in public/athleten.html (zwischen <!--ATHLETES--> und <!--/ATHLETES-->)
 //   - die Trainingstabelle in public/training.html (zwischen <!--TRAINING--> und <!--/TRAINING-->)
-//   - die Trainingszeiten in der Fusszeile aller Seiten
+//   - die Fusszeile aller Seiten und die Kennzahlen (<span data-stat="…">)
+//   - Versionsnummern an CSS und JS (?v=…)
 //   - public/sitemap.xml
 // Aufruf nach jeder Änderung an data.js:  node tools/build.mjs
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
+import crypto from 'node:crypto';
 
 const ROOT = new URL('../public/', import.meta.url).pathname;
 const SITE_URL = 'https://usserschwyz-athletics.com';
@@ -36,15 +38,15 @@ function card(a) {
     ? `<div class="media"><img src="/${a.photo}" alt="Porträt von ${esc(a.name)}" width="560" height="700" loading="lazy" decoding="async"></div>`
     : `<div class="media pbtile">${a.pbs?.[0] ? `<span class="pt-d">${esc(a.pbs[0][0])}</span><span class="pt-v">${esc(a.pbs[0][1])}</span>` : `<span class="pt-v">${initials(a.name)}</span>`}</div>`;
   const row = a.pbs?.[a.photo ? 0 : 1];
-  return `<a class="athlete" href="/athleten/${slug(a.name)}">${media}<div class="a-info"><h3>${esc(a.name)}</h3><span class="club">${esc(a.club)}</span></div>` +
+  return `<a class="athlete" href="/athleten/${slug(a.name)}" data-group="${slug(a.groups[0])}" data-search="${esc(a.name + ' ' + a.club)}">${media}<div class="a-info"><h3>${esc(a.name)}</h3><span class="club">${esc(a.club)}</span></div>` +
     (row ? `<div class="pb-main"><span>${esc(row[0])}</span><b>${esc(row[1])}</b></div>` : '') + '</a>';
 }
 const cards = S.groups.map((g) => {
   const list = byGroup(g); if (!list.length) return '';
-  return `<h2 class="group-head">${g}<span>${list.length}</span></h2>` + list.map(card).join('');
+  return `<h2 class="group-head" data-group="${slug(g)}">${g}<span>${list.length}</span></h2>` + list.map(card).join('');
 }).join('');
 
-// ---------- Kopf und Fuss (identisch zu main.js) ----------
+// ---------- Kopf und Fuss ----------
 const NAV = [['/', 'Start', 'start'], ['/training', 'Training', 'training'], ['/athleten', 'Athleten', 'athleten'], ['/news', 'News', 'news'], ['/partner', 'Partner', 'partner'], ['/kontakt', 'Kontakt', 'kontakt']];
 const header = (page) => `<a class="skip" href="#inhalt">Zum Inhalt springen</a><header id="site-header" class="site"><div class="wrap"><div class="nav"><a class="brand" href="/"><img class="logo" src="/assets/logo-160.png" width="48" height="48" alt=""><span><b>Usserschwyz Athletics</b><small>Leichtathletik · Sprint &amp; Sprung</small></span></a><button class="menu-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav class="menu" aria-label="Hauptnavigation">${NAV.map(([h, t, k]) => `<a href="${h}"${k === page ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav></div></div></header>`;
 const trainingList = S.training.map((d) => `<li>${d.day} ${d.time}</li>`).join('');
@@ -104,7 +106,7 @@ ${header('athleten')}
     <div class="wrap">
       <a class="back-link" href="/athleten">Alle Athletinnen und Athleten</a>
       <article class="profile${a.photo ? '' : ' nophoto'}">
-        ${a.photo ? `<img class="profile-photo" src="/${a.photo}" alt="Porträt von ${esc(a.name)}" width="560" height="700">` : ''}
+        ${a.photo ? `<img class="profile-photo" src="/${a.photo}" alt="Porträt von ${esc(a.name)}" width="560" height="700">` : `<div class="profile-mark" aria-hidden="true"><span>${esc(a.pbs[0][0])}</span><b>${esc(a.pbs[0][1])}</b></div>`}
         <div class="profile-body">
           <p class="profile-group">${group}</p>
           <h1>${esc(a.name)}</h1>
@@ -112,7 +114,7 @@ ${header('athleten')}
           ${a.bio ? `<p class="lead">${esc(a.bio)}</p>` : ''}
           <div class="block"><h2 class="lbl">Bestleistungen</h2><div class="pb-table">${(a.pbs || []).map(([d, v]) => `<div class="pb-row"><span>${esc(d)}</span><b>${esc(v)}</b></div>`).join('')}</div></div>
           ${wins.length ? `<div class="block"><h2 class="lbl">Erfolge</h2><div class="res-table">${wins.map((w) => `<div class="res-row"><span class="res-y">${w[0] ?? ''}</span><span class="res-e">${esc(w[1])}</span>${w[2] ? `<b class="res-r">${esc(w[2])}</b>` : ''}</div>`).join('')}</div></div>` : ''}
-          ${a.wa ? `<a class="wa-btn" href="https://worldathletics.org/athletes/switzerland/${a.wa}" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>Profil auf World Athletics</a>` : ''}
+          ${a.wa ? `<a class="wa-btn" href="https://worldathletics.org/athletes/switzerland/${a.wa}" target="_blank" rel="noopener">Profil auf World Athletics</a>` : ''}
         </div>
       </article>
       <nav class="profile-nav" aria-label="Weitere Profile">
@@ -124,7 +126,6 @@ ${header('athleten')}
 </main>
 
 ${footer()}
-<script src="/data.js"></script>
 <script src="/assets/main.js"></script>
 </body>
 </html>
@@ -144,9 +145,23 @@ let tr = fs.readFileSync(ROOT + 'training.html', 'utf8');
 tr = replaceBetween(tr, 'TRAINING', S.training.map((d) => `<tr><td>${d.day}</td><td class="num">${d.time}</td><td>${esc(d.place)}${d.map ? `<a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(d.map)}" target="_blank" rel="noopener" aria-label="${esc(d.place)} auf Google Maps">Karte</a>` : ''}</td></tr>`).join(''));
 fs.writeFileSync(ROOT + 'training.html', tr);
 
-for (const f of fs.readdirSync(ROOT).filter((f) => f.endsWith('.html'))) {
-  let h = fs.readFileSync(ROOT + f, 'utf8'), o = h;
-  h = h.replace(/(<h2 class="foot-h">Training<\/h2><ul>)[\s\S]*?(<\/ul>)/, `$1${trainingList}$2`);
+// Kennzahlen aus den Athletendaten
+const medals = S.athletes.flatMap((a) => a.wins || [])
+  .filter(([, ev, r]) => /^Schweizer (Hallenm|M)eisterschaft/.test(ev) && /Gold|Silber|Bronze/.test(r))
+  .reduce((sum, [, , r]) => sum + (Number(/^(\d+)×/.exec(r)?.[1]) || 1), 0);
+const stats = { medals, athletes: S.athletes.length, clubs: new Set(S.athletes.map((a) => a.club)).size, sprint: byGroup('Sprint').length, sprung: byGroup('Sprung').length };
+
+// Versionsnummer an CSS und JS hängen, damit Browser nach einer Änderung nicht die alte Datei nehmen
+const version = (f) => crypto.createHash('sha1').update(fs.readFileSync(ROOT + f)).digest('hex').slice(0, 8);
+const assets = ['assets/style.css', 'assets/main.js', 'assets/admin.js', 'data.js'];
+const stamp = (h) => assets.reduce((t, f) => t.replace(new RegExp(`"/${f.replace('.', '\\.')}(\\?v=\\w+)?"`, 'g'), `"/${f}?v=${version(f)}"`), h);
+
+const all = fs.readdirSync(ROOT).filter((f) => f.endsWith('.html')).concat([...written].map((f) => 'athleten/' + f));
+for (const f of all) {
+  const o = fs.readFileSync(ROOT + f, 'utf8');
+  let h = o.replace(/<footer id="site-footer"[\s\S]*?<\/footer>/, footer());
+  h = h.replace(/(<span data-stat="(\w+)">)[^<]*/g, (m, tag, key) => { if (!(key in stats)) throw new Error('Unbekannte Kennzahl ' + key); return tag + stats[key]; });
+  h = stamp(h);
   if (h !== o) fs.writeFileSync(ROOT + f, h);
 }
 

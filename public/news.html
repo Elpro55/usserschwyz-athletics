@@ -25,41 +25,41 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v=cdb4e9aa">
 </head>
 <body data-page="news">
 <a class="skip" href="#inhalt">Zum Inhalt springen</a><header id="site-header" class="site"><div class="wrap"><div class="nav"><a class="brand" href="/"><img class="logo" src="/assets/logo-160.png" width="48" height="48" alt=""><span><b>Usserschwyz Athletics</b><small>Leichtathletik · Sprint &amp; Sprung</small></span></a><button class="menu-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav class="menu" aria-label="Hauptnavigation"><a href="/">Start</a><a href="/training">Training</a><a href="/athleten">Athleten</a><a href="/news" aria-current="page">News</a><a href="/partner">Partner</a><a href="/kontakt">Kontakt</a></nav></div></div></header>
 
 <main id="inhalt">
   <section class="page-hero">
-    <div class="lanes" aria-hidden="true"></div>
     <div class="wrap intro">
-      <span class="eyebrow">News</span>
       <h1>News</h1>
       <p>Resultate, Wettkampfberichte und Neuigkeiten aus der Trainingsgruppe.</p>
     </div>
+    <div class="lane-band" aria-hidden="true"></div><div class="apparatus" aria-hidden="true" style="--w:270"><svg viewBox="0 0 270 120"><rect class="ap-rail" x="16" y="40" width="108" height="16" rx="2"/><path class="ap-fill" d="M34 40h18v16h-18zM70 40h18v16h-18zM106 40h18v16h-18z"/><path class="ap-line" d="M28 56v62M112 56v62M14 118h30M96 118h30"/><rect class="ap-rail" x="146" y="40" width="108" height="16" rx="2"/><path class="ap-fill" d="M164 40h18v16h-18zM200 40h18v16h-18zM236 40h18v16h-18z"/><path class="ap-line" d="M158 56v62M242 56v62M144 118h30M226 118h30"/></svg></div>
   </section>
 
   <section class="section">
     <div class="wrap">
       <div class="news-grid" id="all-news"></div>
-      <div class="empty-box" id="news-empty" hidden>
-        <p>Zurzeit gibt es keine News.</p>
+      <div class="news-none" id="news-empty" hidden>
+        <h2 class="h2s">Noch keine Berichte</h2>
+        <p>Hier erscheinen Resultate und Wettkampfberichte. Bis dahin findest du Aktuelles auf Instagram.</p>
+        <a class="btn-solid" href="https://www.instagram.com/ua_sprint_team/" target="_blank" rel="noopener">@ua_sprint_team öffnen</a>
       </div>
     </div>
   </section>
 
-  <section class="section soft" id="instagram">
+  <section class="section soft" id="instagram" hidden>
     <div class="wrap">
       <div class="row-head"><h2 class="h2s">Instagram</h2><a href="https://www.instagram.com/ua_sprint_team/" target="_blank" rel="noopener">@ua_sprint_team</a></div>
+      <div class="insta-gate" id="insta-gate"><p>Die Beiträge kommen direkt von Instagram. Beim Laden erhält Instagram (Meta) deine IP-Adresse.</p><button class="btn-solid" id="insta-load" type="button">Beiträge laden</button></div>
       <div class="insta-feed" id="insta-feed"></div>
-      <div class="empty-box" id="insta-empty" hidden><p>Noch keine Beiträge eingebunden.</p><a class="btn" href="https://www.instagram.com/ua_sprint_team/" target="_blank" rel="noopener">Profil öffnen</a></div>
     </div>
   </section>
 </main>
 
 <footer id="site-footer" class="site"><div class="wrap"><div class="foot-grid"><div><a class="brand" href="/"><img class="logo" src="/assets/logo-160.png" width="48" height="48" alt=""><span><b>Usserschwyz Athletics</b><small>seit 2013</small></span></a><p>Trainingsgruppe für leistungsorientierte Leichtathletinnen und Leichtathleten aus Ausserschwyz, in Sprint und Sprung.</p></div><div><h2 class="foot-h">Seiten</h2><ul><li><a href="/">Start</a></li><li><a href="/training">Training</a></li><li><a href="/athleten">Athleten</a></li><li><a href="/news">News</a></li><li><a href="/partner">Partner</a></li><li><a href="/kontakt">Kontakt</a></li></ul></div><div><h2 class="foot-h">Training</h2><ul><li>Montag 18:00–20:00</li><li>Mittwoch 18:00–20:00</li><li>Samstag 10:30–13:00</li></ul></div><div><h2 class="foot-h">Folge uns</h2><ul><li><a href="https://www.instagram.com/ua_sprint_team/" target="_blank" rel="noopener">Instagram @ua_sprint_team</a></li><li><a href="mailto:kontakt@usserschwyz-athletics.com">kontakt@usserschwyz-athletics.com</a></li></ul></div></div><div class="foot-bottom"><span>© 2026 Usserschwyz Athletics</span><span><a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a></span></div></div></footer>
-<script src="/data.js"></script>
-<script src="/assets/main.js"></script>
+<script src="/assets/main.js?v=cd65b5c1"></script>
 </body>
 </html>

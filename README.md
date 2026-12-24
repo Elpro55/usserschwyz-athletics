@@ -18,8 +18,8 @@ Jeder Push auf `main` wird von Cloudflare automatisch gebaut und veröffentlicht
 4. Pushen. Die Seite sortiert selbst (erst Sprint, dann Sprung; darin mit Foto zuerst, dann nach Nachname).
 
 ## Adressen
-- `athleten.html#sprint` / `#sprung` – Liste nach Gruppe gefiltert
-- `athleten.html#vorname-nachname` – öffnet direkt ein Profil
+- `/athleten#sprint` / `#sprung` – Liste nach Gruppe gefiltert
+- `/athleten/vorname-nachname` – eigene Profilseite (alte Links mit `#vorname-nachname` leiten dorthin weiter)
 
 ## Login für News einrichten (einmalig)
 1. Storage & databases → Workers KV → Namespace `ua-data` erstellen und die ID kopieren.
@@ -33,5 +33,7 @@ Jeder Push auf `main` wird von Cloudflare automatisch gebaut und veröffentlicht
 node tools/check-data.mjs   # prüft das Format
 node tools/build.mjs        # baut Profilseiten /athleten/vorname-nachname, Karten, Trainingstabelle, Sitemap
 ```
+
+`build.mjs` auch nach Änderungen an CSS oder JS ausführen: Es setzt die Versionsnummern (`?v=…`), sonst sehen Besucher bis zu eine Woche die alte Datei.
 
 Trainingspausen und Feiertage stehen in `data.js` unter `breaks`. An diesen Tagen zeigt die Seite kein «Nächstes Training».
