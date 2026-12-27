@@ -586,3 +586,6 @@ a.group:hover{background:#A30D26}
 .article-more li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;padding:12px 0;border-bottom:1px solid #DADDE3}
 .article-more a{font-weight:600;color:#14213D}
 .article-more span{color:#64748B;font-size:15px}
+
+.coach+.coach{margin-top:52px;padding-top:52px;border-top:1px solid #D3D8E0}
+.coach-role+.coach-facts{margin-top:0}

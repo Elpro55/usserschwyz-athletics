@@ -36,6 +36,7 @@ window.SITE = {
   },
 
   trainers: [
+    { name: 'Egon Flattich', role: 'Sprint', photo: 'img/egon-flattich.jpg', since: 2013 },
     { name: 'Arsène Formaz', role: 'Sprung', photo: 'img/arsene-formaz.jpg', since: 2014 }
   ],
 
