@@ -43,7 +43,7 @@ window.SITE = {
   athletes: [
     { name: 'Livia Casagrande', club: 'TSV Steinen', groups: ['Sprint'], wa: 'livia-casagrande-15098340',
       photo: 'img/livia-casagrande.jpg',
-      pbs: [['400 m', '56.96'], ['800 m', '2:11.48'], ['1000 m', '2:53']],
+      pbs: [['400 m', '56.96'], ['800 m', '2:11.48'], ['1000 m', '2:49.76']],
       wins: [
         [2026, 'Europameisterschaft U18, Rieti', 'Teilnahme'],
         [2026, 'Schweizer Meisterschaft U18', 'Bronze, 400 m'],
@@ -108,9 +108,9 @@ window.SITE = {
         [2026, 'Schweizer Meisterschaft U23', 'Qualifikation, 200 m']
       ],
       bio: 'Ich mache seit einem Jahr Leichtathletik. Mir gefällt der Wettkampf: mich mit anderen zu messen, im Rennen alles herauszuholen und zu sehen, wie ich durch hartes Training schneller werde. Mein nächstes Ziel ist die Limite für die Schweizer Meisterschaft der Aktiven.' },
-    { name: 'Lia Flattich', club: 'TV Pfäffikon', groups: ['Sprint'], wa: 'lia-flattich-14709244',
+    { name: 'Lia Flattich', club: 'STV Pfäffikon-Freienbach', groups: ['Sprint'], wa: 'lia-flattich-14709244',
       pbs: [['400 m Hürden', '1:01.29'], ['400 m', '56.50'], ['100 m', '12.22']] },
-    { name: 'Miro Flattich', club: 'TV Pfäffikon', groups: ['Sprint'], wa: 'miro-joel-flattich-14810916',
+    { name: 'Miro Flattich', club: 'STV Pfäffikon-Freienbach', groups: ['Sprint'], wa: 'miro-joel-flattich-14810916',
       pbs: [['800 m', '1:52.63'], ['600 m', '1:19.94'], ['1000 m (Halle)', '2:33.42']] },
     { name: 'Marco Harder', club: 'STV Wollerau-Bäch', groups: ['Sprint'], wa: 'marco-harder-15064887',
       photo: 'img/marco-harder.jpg',
