@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Admin – Usserschwyz Athletics</title>
+<title>Login – Usserschwyz Athletics</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/assets/icon-96.png" type="image/png" sizes="96x96">
@@ -13,7 +13,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=65192e76">
+<link rel="stylesheet" href="/assets/style.css?v=abbd6402">
 </head>
 <body data-page="admin">
 <a class="skip" href="#inhalt">Zum Inhalt springen</a><header id="site-header" class="site"><div class="wrap"><div class="nav"><a class="brand" href="/"><img class="logo" src="/assets/logo-160.png" width="48" height="48" alt=""><span><b>Usserschwyz Athletics</b><small>Leichtathletik · Sprint &amp; Sprung</small></span></a><button class="menu-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav class="menu" aria-label="Hauptnavigation"><a href="/">Start</a><a href="/training">Training</a><a href="/athleten">Athleten</a><a href="/news">News</a><a href="/partner">Partner</a><a href="/kontakt">Kontakt</a></nav></div></div></header>
@@ -21,8 +21,8 @@
 <main id="inhalt">
   <section class="page-hero">
     <div class="wrap intro">
-      <h1>Termine, News &amp; Instagram</h1>
-      <p>Nur für das Team von Usserschwyz Athletics.</p>
+      <h1>Login</h1>
+      <p>News schreiben, Termine eintragen und Fotos hochladen. Nur für das Team.</p>
     </div>
     <div class="lane-band" aria-hidden="true"></div>
   </section>
@@ -35,19 +35,66 @@
         <form id="login-form" style="display:flex;flex-direction:column;gap:16px">
           <label class="field">Passwort<input type="password" id="pw" autocomplete="current-password" required></label>
           <div><button class="btn" type="submit" id="login-btn">Anmelden</button></div>
-          <p class="msg err" id="login-msg" hidden></p>
+          <p class="msg err" id="login-msg" role="alert" hidden></p>
         </form>
       </div>
 
-      <div id="admin-area" hidden style="display:flex;flex-direction:column;gap:32px">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
-          <p class="muted">Angemeldet. Änderungen sind sofort auf der Webseite sichtbar.</p>
+      <div class="stack" id="admin-area" hidden>
+        <div class="bar">
+          <div class="tabs" id="tabs" role="group" aria-label="Bereich wählen"><button class="chip" type="button" data-show="news" aria-pressed="true">News</button><button class="chip" type="button" data-show="termine" aria-pressed="false">Termine</button><button class="chip" type="button" data-show="fotos" aria-pressed="false">Fotos</button><button class="chip" type="button" data-show="instagram" aria-pressed="false">Instagram</button></div>
           <button class="btn danger" type="button" id="logout">Abmelden</button>
         </div>
-
+        <div class="stack" data-tab="news">
+        <div class="panel" id="news-editor">
+          <h2 class="h2" style="font-size:26px" id="n-head">Neuer Beitrag</h2>
+          <form id="news-form" style="display:flex;flex-direction:column;gap:16px">
+            <label class="field">Titel<input type="text" id="n-title" maxlength="160" required placeholder="z.B. Drei Bestzeiten am Abendmeeting"></label>
+            <div class="row2">
+              <label class="field">Datum<input type="date" id="n-date" required></label>
+              <label class="field">Ort (optional)<input type="text" id="n-place" maxlength="80" placeholder="z.B. Magglingen"></label>
+            </div>
+            <label class="field">Text<textarea id="n-text" maxlength="4000" required placeholder="Was ist passiert? Wer hat was erreicht? Eine leere Zeile macht einen neuen Absatz."></textarea></label>
+            <label class="field"><span id="n-image-label">Bild (optional)</span><input type="file" id="n-image" accept="image/jpeg,image/png,image/webp"></label>
+            <label class="check" id="n-noimage-row" hidden><input type="checkbox" id="n-noimage"> Bisheriges Bild entfernen</label>
+            <div class="actions">
+              <button class="btn" type="submit" id="n-submit">Veröffentlichen</button>
+              <button class="btn danger" type="button" id="n-cancel" hidden>Abbrechen</button>
+            </div>
+            <p class="msg" id="n-msg" role="status" hidden></p>
+          </form>
+        </div>
+        <div class="panel">
+          <h2 class="h2" style="font-size:26px">Veröffentlichte Beiträge</h2>
+          <div id="news-list"></div>
+          <p class="muted" id="news-none" hidden>Noch keine Beiträge.</p>
+        </div>
+        </div>
+        <div data-tab="termine" hidden>
+        <div class="panel">
+          <h2 class="h2" style="font-size:26px">Termine</h2>
+          <form id="ev-form" style="display:flex;flex-direction:column;gap:16px">
+            <label class="field">Anlass<input type="text" id="ev-title" maxlength="140" required placeholder="z.B. Regionalkader-Zusammenzug"></label>
+            <div class="row2">
+              <label class="field">Von<input type="date" id="ev-from" required></label>
+              <label class="field">Bis (optional)<input type="date" id="ev-to"></label>
+            </div>
+            <div class="row2">
+              <label class="field">Zeit (optional)<input type="text" id="ev-time" maxlength="40" placeholder="z.B. 09:00–16:00"></label>
+              <label class="field">Ort (optional)<input type="text" id="ev-place" maxlength="80" placeholder="z.B. Magglingen"></label>
+            </div>
+            <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+              <button class="btn" type="submit" id="ev-submit">Termin speichern</button>
+              <span class="msg" id="ev-msg" hidden></span>
+            </div>
+          </form>
+          <div id="ev-list"></div>
+          <p class="muted" id="ev-none" hidden>Noch keine Termine.</p>
+        </div>
+        </div>
+        <div data-tab="fotos" hidden>
         <div class="panel">
           <h2 class="h2" style="font-size:26px">Fotos auf der Homepage</h2>
-          <p class="muted">Die Fotos erscheinen oberhalb der Termine. Bei mehreren Bildern wechselt die Anzeige alle 15 Sekunden. Du kannst Bilder hinzufügen, entfernen und ihre Reihenfolge ändern (maximal 20). Unter jedem bereits hochgeladenen Foto findest du ein eigenes Textfeld mit Speichern-Knopf.</p>
+          <p class="muted">Die Fotos stehen auf der Startseite nebeneinander, höchstens 20. Die Reihenfolge änderst du mit den Pfeilen.</p>
           <form id="gallery-form" style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-top:18px">
             <label class="field" style="flex:1 1 280px">Fotos auswählen (JPG, PNG oder WebP)
               <input id="gallery-files" type="file" accept="image/jpeg,image/png,image/webp" multiple required>
@@ -61,51 +108,8 @@
           <div id="gallery-list" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px;margin-top:22px"></div>
           <p class="muted" id="gallery-none" hidden>Noch keine Fotos hochgeladen.</p>
         </div>
-
-        <div class="panel">
-          <h2 class="h2" style="font-size:26px">Termine</h2>
-          <form id="ev-form" style="display:flex;flex-direction:column;gap:16px">
-            <label class="field">Anlass<input type="text" id="ev-title" maxlength="140" required placeholder="z.B. Regionalkader-Zusammenzug"></label>
-            <div class="row2">
-              <label class="field">Von<input type="date" id="ev-from" required></label>
-              <label class="field">Bis (optional)<input type="date" id="ev-to"></label>
-            </div>
-            <div class="row2">
-              <label class="field">Zeit (optional)<input type="text" id="ev-time" maxlength="40" placeholder="z.B. 09:00–16:00"></label>
-              <label class="field">Ort (optional)<input type="text" id="ev-place" maxlength="80" placeholder="z.B. Chrummen"></label>
-            </div>
-            <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
-              <button class="btn" type="submit" id="ev-submit">Termin speichern</button>
-              <span class="msg" id="ev-msg" hidden></span>
-            </div>
-          </form>
-          <div id="ev-list"></div>
-          <p class="muted" id="ev-none" hidden>Noch keine Termine.</p>
         </div>
-
-        <div class="panel">
-          <h2 class="h2" style="font-size:26px">Neue News</h2>
-          <form id="news-form" style="display:flex;flex-direction:column;gap:16px">
-            <label class="field">Titel<input type="text" id="n-title" maxlength="160" required placeholder="z.B. Drei Bestzeiten am Freienbacher Abendmeeting"></label>
-            <div class="row2">
-              <label class="field">Datum<input type="date" id="n-date" required></label>
-              <label class="field">Ort (optional)<input type="text" id="n-place" maxlength="80" placeholder="z.B. Freienbach"></label>
-            </div>
-            <label class="field">Text<textarea id="n-text" maxlength="4000" required placeholder="Was ist passiert? Wer hat was gelaufen? Leerzeile für neuen Absatz."></textarea></label>
-            <label class="field">Bild (optional, JPG/PNG/WebP, wird auf 1600 px verkleinert)<input type="file" id="n-image" accept="image/jpeg,image/png,image/webp"></label>
-            <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
-              <button class="btn" type="submit" id="n-submit">Veröffentlichen</button>
-              <span class="msg" id="n-msg" hidden></span>
-            </div>
-          </form>
-        </div>
-
-        <div class="panel">
-          <h2 class="h2" style="font-size:26px">Bestehende News</h2>
-          <div id="news-list"></div>
-          <p class="muted" id="news-none" hidden>Noch keine News vorhanden.</p>
-        </div>
-
+        <div data-tab="instagram" hidden>
         <div class="panel">
           <h2 class="h2" style="font-size:26px">Instagram-Posts</h2>
           <p class="muted">Link eines Posts oder Reels einfügen (auf Instagram: Teilen → Link kopieren). Die neuesten erscheinen zuoberst, maximal 24.</p>
@@ -117,15 +121,15 @@
           <div id="insta-list"></div>
           <p class="muted" id="insta-none" hidden>Noch keine Posts hinterlegt.</p>
         </div>
+        </div>
       </div>
 
     </div>
   </section>
 </main>
 
-<footer id="site-footer" class="site"><div class="wrap"><div class="foot-grid"><div><a class="brand" href="/"><img class="logo" src="/assets/logo-160.png" width="48" height="48" alt=""><span><b>Usserschwyz Athletics</b><small>seit 2013</small></span></a><p>Trainingsgruppe für leistungsorientierte Leichtathletinnen und Leichtathleten aus Ausserschwyz, in Sprint und Sprung.</p></div><div><h2 class="foot-h">Seiten</h2><ul><li><a href="/">Start</a></li><li><a href="/training">Training</a></li><li><a href="/athleten">Athleten</a></li><li><a href="/news">News</a></li><li><a href="/partner">Partner</a></li><li><a href="/kontakt">Kontakt</a></li></ul></div><div><h2 class="foot-h">Training</h2><ul><li>Montag 18:00–20:00</li><li>Mittwoch 18:00–20:00</li><li>Samstag 10:30–13:00</li></ul></div><div><h2 class="foot-h">Folge uns</h2><ul><li><a href="https://www.instagram.com/ua_sprint_team/" target="_blank" rel="noopener">Instagram @ua_sprint_team</a></li><li><a href="mailto:kontakt@usserschwyz-athletics.com">kontakt@usserschwyz-athletics.com</a></li></ul></div></div><div class="foot-bottom"><span>© 2026 Usserschwyz Athletics</span><span><a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a></span></div></div></footer>
-<script src="/data.js?v=20dacba5"></script>
-<script src="/assets/main.js?v=3a5463f5"></script>
-<script src="/assets/admin.js?v=684e8bc6"></script>
+<footer id="site-footer" class="site"><div class="wrap"><div class="foot-grid"><div><a class="brand" href="/"><img class="logo" src="/assets/logo-160.png" width="48" height="48" alt=""><span><b>Usserschwyz Athletics</b><small>seit 2013</small></span></a><p>Trainingsgruppe für leistungsorientierte Leichtathletinnen und Leichtathleten aus Ausserschwyz, in Sprint und Sprung.</p></div><div><h2 class="foot-h">Seiten</h2><ul><li><a href="/">Start</a></li><li><a href="/training">Training</a></li><li><a href="/athleten">Athleten</a></li><li><a href="/news">News</a></li><li><a href="/partner">Partner</a></li><li><a href="/kontakt">Kontakt</a></li></ul></div><div><h2 class="foot-h">Folge uns</h2><ul><li><a href="https://www.instagram.com/ua_sprint_team/" target="_blank" rel="noopener">Instagram @ua_sprint_team</a></li><li><a href="mailto:kontakt@usserschwyz-athletics.com">kontakt@usserschwyz-athletics.com</a></li></ul></div></div><div class="foot-bottom"><span>© 2026 Usserschwyz Athletics</span><span><a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a> · <a href="/admin">Login</a></span></div></div></footer>
+<script src="/assets/main.js?v=8316f458"></script>
+<script src="/assets/admin.js?v=9dc5dade"></script>
 </body>
 </html>

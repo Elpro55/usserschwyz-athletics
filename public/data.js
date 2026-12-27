@@ -1,5 +1,5 @@
-// Inhalte der Webseite: Kontakt, Trainingszeiten und Athleten.
-// Termine, News, Fotos und Instagram-Posts werden im Admin-Bereich (/admin.html) verwaltet.
+// Inhalte der Webseite: Kontakt und Athleten.
+// Termine, News, Fotos und Instagram-Posts werden im Admin-Bereich (/admin) verwaltet.
 //
 // EINHEITLICHES SYSTEM FÜR ATHLETEN (bitte bei jedem neuen Eintrag genau so einhalten)
 //
@@ -37,26 +37,6 @@ window.SITE = {
 
   trainers: [
     { name: 'Arsène Formaz', role: 'Sprung', photo: 'img/arsene-formaz.jpg', since: 2014 }
-  ],
-
-  // map (optional): Suchbegriff für den Kartenlink neben dem Ort
-  training: [
-    { day: 'Montag', time: '18:00–20:00', place: 'Weid, Pfäffikon', map: 'Sportanlage Weid, Pfäffikon SZ' },
-    { day: 'Mittwoch', time: '18:00–20:00', place: 'Chrummen, Freienbach', map: 'Sportanlage Chrummen, Freienbach' },
-    { day: 'Samstag', time: '10:30–13:00', place: 'Alte Kanti, Pfäffikon', map: 'Alte Kanti Pfäffikon SZ' }
-  ],
-
-  // Sommer: In diesem Zeitraum finden alle Trainings am gleichen Ort statt. Bis die Daten eingetragen sind, gilt immer der Ort oben.
-  // Beispiel: summer: { from: '2027-04-26', to: '2027-10-02', place: 'Chrummen, Freienbach' },
-  summer: null,
-
-  // Trainingspausen und Feiertage: An diesen Tagen zeigt die Seite kein «Nächstes Training».
-  // Beispiel: { from: '2026-12-24', to: '2027-01-04', label: 'Weihnachtspause' }
-  breaks: [
-  ],
-
-  // Termine werden im Admin-Bereich (/admin.html) erfasst. Hier nur als Reserve.
-  events: [
   ],
 
   athletes: [

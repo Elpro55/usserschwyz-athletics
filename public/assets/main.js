@@ -1,8 +1,7 @@
 // Usserschwyz Athletics
-// Alles Feste (Menü, Fusszeile, Athletenkarten, Trainingszeiten) steht im HTML, siehe tools/build.mjs.
-// Hier passiert nur, was sich im Browser ändert: Menü, Filter, nächstes Training, Termine, Fotos, News, Instagram.
+// Alles Feste (Menü, Fusszeile, Athletenkarten) steht im HTML, siehe tools/build.mjs.
+// Hier passiert nur, was sich im Browser ändert: Menü, Filter, Termine, Fotos, News, Instagram.
 (function () {
-  var S = window.SITE || {};
   var $ = function (id) { return document.getElementById(id); };
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function getList(url) { return fetch(url).then(function (r) { return r.ok ? r.json() : []; }).then(function (l) { return Array.isArray(l) ? l : []; }).catch(function () { return []; }); }
@@ -60,41 +59,12 @@
     fromHash(); filter();
   }
 
-  // ---------- Nächstes Training ----------
-  var DAYNUM = { Sonntag: 0, Montag: 1, Dienstag: 2, Mittwoch: 3, Donnerstag: 4, Freitag: 5, Samstag: 6 };
-  function inBreak(d) { var k = toIso(d); return (S.breaks || []).filter(function (b) { return k >= b.from && k <= (b.to || b.from); })[0]; }
-  function nextTraining() {
-    var now = new Date();
-    for (var add = 0; add < 90; add++) {
-      var c = new Date(now.getFullYear(), now.getMonth(), now.getDate() + add);
-      if (inBreak(c)) continue;
-      for (var i = 0; i < S.training.length; i++) {
-        var t = S.training[i], end = t.time.split('–')[1].split(':');
-        if (DAYNUM[t.day] === c.getDay() && new Date(c.getFullYear(), c.getMonth(), c.getDate(), +end[0], +end[1]) > now) return { d: t, date: c, add: add };
-      }
-    }
-    return null;
-  }
-  var box = $('next-training');
-  if (box && S.training) {
-    var n = nextTraining(), pause = inBreak(new Date());
-    if (!n) box.hidden = true;
-    else {
-      box.querySelector('.k').textContent = 'Nächstes Training';
-      if (pause) box.querySelector('.k').textContent = (pause.label || 'Trainingspause') + ' bis ' + longDate(pause.to || pause.from) + ', danach';
-      var when = n.add === 0 ? 'Heute' : n.add === 1 ? 'Morgen' : n.add < 7 ? n.d.day : n.d.day + ' ' + n.date.getDate() + '.' + (n.date.getMonth() + 1) + '.';
-      box.querySelector('.v').textContent = when + ', ' + n.d.time.split('–')[0] + ' Uhr';
-      var su = S.summer, k = toIso(n.date);
-      box.querySelector('.p').textContent = su && k >= su.from && k <= su.to ? su.place : n.d.place;
-    }
-  }
-
   // ---------- Termine (aus dem Admin-Bereich) ----------
   var rows = $('events-table');
   if (rows) getList('/api/events').then(function (api) {
     var WD = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'], today = day(toIso(new Date()));
     var short = function (x) { return WD[x.getDay()] + ' ' + x.getDate() + '.' + (x.getMonth() + 1) + '.'; };
-    var list = (S.events || []).concat(api).filter(function (e) { return e.from && day(e.to || e.from) >= today; })
+    var list = api.filter(function (e) { return e.from && day(e.to || e.from) >= today; })
       .sort(function (a, b) { return a.from.localeCompare(b.from); });
     if (!list.length) return;
     list.forEach(function (e) {

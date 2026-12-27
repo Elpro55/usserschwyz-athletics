@@ -1,7 +1,6 @@
 // Erzeugt aus public/data.js statisches HTML, damit Google und Link-Vorschauen alles ohne JavaScript sehen:
 //   - eine eigene Seite pro Athlet: public/athleten/vorname-nachname.html
 //   - die Athletenkarten in public/athleten.html (zwischen <!--ATHLETES--> und <!--/ATHLETES-->)
-//   - die Trainingstabelle in public/training.html (zwischen <!--TRAINING--> und <!--/TRAINING-->)
 //   - die Fusszeile aller Seiten und die Kennzahlen (<span data-stat="…">)
 //   - Versionsnummern an CSS und JS (?v=…)
 //   - public/sitemap.xml
@@ -52,8 +51,7 @@ const cards = S.groups.map((g) => {
 // ---------- Kopf und Fuss ----------
 const NAV = [['/', 'Start', 'start'], ['/training', 'Training', 'training'], ['/athleten', 'Athleten', 'athleten'], ['/news', 'News', 'news'], ['/partner', 'Partner', 'partner'], ['/kontakt', 'Kontakt', 'kontakt']];
 const header = (page) => `<a class="skip" href="#inhalt">Zum Inhalt springen</a><header id="site-header" class="site"><div class="wrap"><div class="nav"><a class="brand" href="/"><img class="logo" src="/assets/logo-160.png" width="48" height="48" alt=""><span><b>Usserschwyz Athletics</b><small>Leichtathletik · Sprint &amp; Sprung</small></span></a><button class="menu-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav class="menu" aria-label="Hauptnavigation">${NAV.map(([h, t, k]) => `<a href="${h}"${k === page ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav></div></div></header>`;
-const trainingList = S.training.map((d) => `<li>${d.day} ${d.time}</li>`).join('');
-const footer = () => `<footer id="site-footer" class="site"><div class="wrap"><div class="foot-grid"><div><a class="brand" href="/"><img class="logo" src="/assets/logo-160.png" width="48" height="48" alt=""><span><b>Usserschwyz Athletics</b><small>seit 2013</small></span></a><p>Trainingsgruppe für leistungsorientierte Leichtathletinnen und Leichtathleten aus Ausserschwyz, in Sprint und Sprung.</p></div><div><h2 class="foot-h">Seiten</h2><ul>${NAV.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join('')}</ul></div><div><h2 class="foot-h">Training</h2><ul>${trainingList}</ul></div><div><h2 class="foot-h">Folge uns</h2><ul><li><a href="https://www.instagram.com/${S.contact.instagram}/" target="_blank" rel="noopener">Instagram @${S.contact.instagram}</a></li><li><a href="mailto:${S.contact.email}">${S.contact.email}</a></li></ul></div></div><div class="foot-bottom"><span>© ${new Date().getFullYear()} Usserschwyz Athletics</span><span><a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a></span></div></div></footer>`;
+const footer = () => `<footer id="site-footer" class="site"><div class="wrap"><div class="foot-grid"><div><a class="brand" href="/"><img class="logo" src="/assets/logo-160.png" width="48" height="48" alt=""><span><b>Usserschwyz Athletics</b><small>seit 2013</small></span></a><p>Trainingsgruppe für leistungsorientierte Leichtathletinnen und Leichtathleten aus Ausserschwyz, in Sprint und Sprung.</p></div><div><h2 class="foot-h">Seiten</h2><ul>${NAV.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join('')}</ul></div><div><h2 class="foot-h">Folge uns</h2><ul><li><a href="https://www.instagram.com/${S.contact.instagram}/" target="_blank" rel="noopener">Instagram @${S.contact.instagram}</a></li><li><a href="mailto:${S.contact.email}">${S.contact.email}</a></li></ul></div></div><div class="foot-bottom"><span>© ${new Date().getFullYear()} Usserschwyz Athletics</span><span><a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a> · <a href="/admin">Login</a></span></div></div></footer>`;
 
 // ---------- Profilseiten ----------
 const head = (title, desc, url, image) => `<!doctype html>
@@ -144,10 +142,6 @@ let ath = fs.readFileSync(ROOT + 'athleten.html', 'utf8');
 ath = replaceBetween(ath, 'ATHLETES', cards);
 fs.writeFileSync(ROOT + 'athleten.html', ath);
 
-let tr = fs.readFileSync(ROOT + 'training.html', 'utf8');
-tr = replaceBetween(tr, 'TRAINING', S.training.map((d) => `<tr><td>${d.day}</td><td class="num">${d.time}</td><td>${esc(d.place)}${d.map ? `<a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(d.map)}" target="_blank" rel="noopener" aria-label="${esc(d.place)} auf Google Maps">Karte</a>` : ''}</td></tr>`).join(''));
-fs.writeFileSync(ROOT + 'training.html', tr);
-
 // Kennzahlen aus den Athletendaten
 const medals = S.athletes.flatMap((a) => a.wins || [])
   .filter(([, ev, r]) => /^Schweizer (Hallenm|M)eisterschaft/.test(ev) && /Gold|Silber|Bronze/.test(r))
@@ -173,4 +167,4 @@ const pages = ['', 'training', 'athleten', 'news', 'partner', 'kontakt'];
 const urls = pages.map((p) => `${SITE_URL}/${p}`).concat(order.map((a) => `${SITE_URL}/athleten/${slug(a.name)}`));
 fs.writeFileSync(ROOT + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 
-console.log(`${order.length} Profilseiten, Karten, Trainingstabelle, Fusszeile und Sitemap aktualisiert.`);
+console.log(`${order.length} Profilseiten, Karten, Fusszeile und Sitemap aktualisiert.`);

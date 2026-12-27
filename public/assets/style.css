@@ -130,7 +130,7 @@ header.site{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);ba
 
 /* Footer */
 footer.site{background:#0B1428;color:#AEBBD0;font-size:14px}
-.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-block:64px 40px}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1.4fr;gap:40px;padding-block:64px 40px}
 .foot-grid ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .foot-grid a{color:#AEBBD0;text-decoration:none}
 .foot-grid a:hover{color:#fff}
@@ -207,11 +207,6 @@ header.site{backdrop-filter:none;background:#fff}
 .page-hero p{color:var(--muted);font-size:17px}
 
 /* Startseite */
-.next{border-left:3px solid var(--accent);padding:4px 0 4px 20px}
-.next .k{font-size:14px;color:var(--label)}
-.next .v{font-family:var(--display);font-weight:700;font-size:26px;color:var(--navy);margin-top:2px}
-.next .p{color:var(--muted)}
-.next a{display:inline-block;margin-top:12px;font-weight:600;font-size:15px}
 
 .h2s{font-family:var(--display);font-weight:700;font-size:24px;letter-spacing:-.01em;color:var(--ink)}
 .row-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:16px;flex-wrap:wrap}
@@ -308,9 +303,6 @@ a.athlete{text-decoration:none;color:inherit}
 /* Erfolge (Vereinsseite) */
 
 /* Nächstes Training und Kartenlink */
-.next{margin-bottom:40px}
-.maplink{margin-left:10px;font-size:13px;font-weight:600;color:var(--label)}
-.maplink:hover{color:var(--accent)}
 
 /* Kontakt: Listenwerte besser lesbar */
 
@@ -384,9 +376,6 @@ table.list td,.pb-main{border-color:var(--line)}
 table.list tr.today td{background:#FDF1F3}
 
 /* Nächstes Training */
-.next{border-left-width:4px;padding-left:18px}
-.next .k{font-size:15px}
-.next .v{font-size:38px;font-weight:700;line-height:1.05;text-transform:uppercase}
 
 /* Athleten */
 .athletes{gap:36px 22px}
@@ -430,7 +419,6 @@ footer.site{font-size:15px}
   .pbtile .pt-v{font-size:44px}
   .pbtile .pt-d{font-size:13px}
   .media.pbtile{padding:12px}
-  .next .v{font-size:32px}
   .group{padding-left:84px}
   .gnum{width:60px;font-size:44px}
 }
@@ -439,16 +427,8 @@ footer.site{font-size:15px}
 .split-text{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 56px;align-items:start}
 .st-body{display:flex;flex-direction:column;gap:18px;max-width:720px}
 .st-body .lead{max-width:68ch}
-.train-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px 72px;align-items:start}
-.train-grid>div>.h2s,.train-grid aside>.h2s{margin-bottom:18px}
-.train-grid aside .groups{grid-template-columns:1fr;max-width:none}
-.train-grid aside .next{margin-bottom:40px}
-.train-grid .note{margin-top:18px}
 @media (max-width:860px){
-  .split-text,.train-grid{grid-template-columns:1fr}
-  .train-grid aside{display:contents}
-  .train-grid aside .next{order:-1}.train-grid aside>.h2s{margin-bottom:-26px}
-  .train-grid aside .next{margin-bottom:0}
+  .split-text{grid-template-columns:1fr}
 }
 .brand b{white-space:nowrap}
 @media (max-width:640px){.brand b{font-size:20px}.brand small{font-size:12px}.brand .logo{width:42px;height:42px}}
@@ -534,7 +514,7 @@ a.group:hover{background:#A30D26}
 @media (max-width:760px){.profile{grid-template-columns:1fr;gap:24px}.profile-photo{max-width:420px}}
 
 /* Kontakt */
-.contact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 56px;margin:0}
+.contact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin:0}
 .contact div{border-top:3px solid #C8102E;padding-top:16px}
 .contact dt{font-family:var(--display);font-weight:700;font-size:30px;line-height:1.05;text-transform:uppercase;color:#14213D}
 .contact dd{margin:8px 0 0;font-size:18px;line-height:1.6;color:#334155}
@@ -557,6 +537,7 @@ a.group:hover{background:#A30D26}
 .profile-mark span{font-size:18px;color:#AEBBD0}
 .profile-mark b{font-family:var(--display);font-weight:800;font-size:31cqw;line-height:.95;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .profile.nophoto{grid-template-columns:minmax(0,5fr) minmax(0,7fr);max-width:none}
+@media (max-width:900px){.contact{grid-template-columns:1fr}}
 @media (max-width:760px){.contact,.give-get{grid-template-columns:1fr;gap:32px}.profile.nophoto{grid-template-columns:1fr}.profile-mark{aspect-ratio:16/9;max-width:420px}.profile-mark b{font-size:24cqw}}
 
 /* Ersatzschrift in gleicher Breite, damit beim Laden nichts springt */
@@ -564,7 +545,21 @@ a.group:hover{background:#A30D26}
 @font-face{font-family:'Barlow Ersatz';src:local('Arial'),local('ArialMT'),local('Liberation Sans'),local('LiberationSans');size-adjust:96.2%}
 
 /* Grössere Tippflächen */
-.maplink{display:inline-block;padding:6px 4px;margin:-6px 0 -6px 6px}
 .foot-grid ul{gap:2px}.foot-grid li a{display:inline-block;padding:5px 0}.foot-grid li:not(:has(a)){padding:5px 0}
 .foot-bottom a{display:inline-block;padding:6px 2px}
 @media (max-width:360px){.brand{gap:9px}.brand b{font-size:17px}.brand small{font-size:11px}}
+
+/* Admin-Bereich */
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs .chip{min-height:44px}
+.admin{display:grid;gap:28px}
+.admin .panel{padding:clamp(18px,4vw,28px)}
+.admin .bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.admin .actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.admin .stack{display:grid;gap:28px}
+.admin .check{display:flex;gap:10px;align-items:center;font-size:15px}
+.field #n-text{min-height:260px;line-height:1.6}
+.list-item .actions{flex:none;gap:8px}
+@media (max-width:560px){.list-item{align-items:flex-start;flex-direction:column}}
+#news-editor{scroll-margin-top:96px}
+.news-card .media img{object-position:50% 22%}

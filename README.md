@@ -4,7 +4,7 @@ Webseite der Leichtathletik-Trainingsgruppe Usserschwyz Athletics: https://usser
 
 ## Aufbau
 - `public/` – die Webseite: `index.html` (Start mit Terminen, Fotos, «Wer wir sind»), `training.html`, `athleten.html`, `news.html`, `partner.html`, `kontakt.html`, `impressum.html`, `admin.html`, `404.html`
-- `public/data.js` – Kontakt, Trainingszeiten und Athleten. Das Format für Bestleistungen und Erfolge steht oben in der Datei.
+- `public/data.js` – Kontakt und Athleten. Das Format für Bestleistungen und Erfolge steht oben in der Datei.
 - `public/img/` – Porträts der Athleten (Hochformat 4:5, 560×700, `vorname-nachname.jpg`)
 - `src/index.js`, `src/api/` – Cloudflare Worker für Login, Termine, News, Fotos und Instagram
 - `tools/check-data.mjs` – prüft, ob `data.js` das einheitliche Format einhält
@@ -31,9 +31,8 @@ Jeder Push auf `main` wird von Cloudflare automatisch gebaut und veröffentlicht
 
 ```
 node tools/check-data.mjs   # prüft das Format
-node tools/build.mjs        # baut Profilseiten /athleten/vorname-nachname, Karten, Trainingstabelle, Sitemap
+node tools/build.mjs        # baut Profilseiten /athleten/vorname-nachname, Karten, Fusszeile, Sitemap
 ```
 
 `build.mjs` auch nach Änderungen an CSS oder JS ausführen: Es setzt die Versionsnummern (`?v=…`), sonst sehen Besucher bis zu eine Woche die alte Datei.
 
-Trainingspausen und Feiertage stehen in `data.js` unter `breaks`. An diesen Tagen zeigt die Seite kein «Nächstes Training».
