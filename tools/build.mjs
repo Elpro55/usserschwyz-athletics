@@ -32,9 +32,9 @@ function replaceBetween(html, tag, inner) {
 }
 
 // ---------- Athletenkarten ----------
-// Suchtext: Name, Verein und Disziplinen, dazu dasselbe mit ae/oe/ue, damit «Buergi» auch Bürgi findet
+// Suchtext: Name, Verein, Gruppe und Disziplinen, dazu dasselbe mit ae/oe/ue, damit «Buergi» auch Bürgi findet
 const umlauts = (s) => s.replace(/ä/gi, 'ae').replace(/ö/gi, 'oe').replace(/ü/gi, 'ue');
-const searchText = (a) => { const t = [a.name, a.club, ...(a.pbs || []).map((p) => p[0])].join(' | '); return umlauts(t) === t ? t : t + ' | ' + umlauts(t); };
+const searchText = (a) => { const t = [a.name, a.club, (a.groups || [])[0], ...(a.pbs || []).map((p) => p[0])].join(' | '); return umlauts(t) === t ? t : t + ' | ' + umlauts(t); };
 function card(a) {
   const media = a.photo
     ? `<div class="media"><img src="/${a.photo}" alt="Porträt von ${esc(a.name)}" width="560" height="700" loading="lazy" decoding="async"></div>`
@@ -51,7 +51,7 @@ const cards = S.groups.map((g) => {
 // ---------- Kopf und Fuss ----------
 const NAV = [['/', 'Start', 'start'], ['/training', 'Training', 'training'], ['/athleten', 'Athleten', 'athleten'], ['/news', 'News', 'news'], ['/partner', 'Partner', 'partner'], ['/kontakt', 'Kontakt', 'kontakt']];
 const header = (page) => `<a class="skip" href="#inhalt">Zum Inhalt springen</a><header id="site-header" class="site"><div class="wrap"><div class="nav"><a class="brand" href="/"><img class="logo" src="/assets/logo-160.png" width="48" height="48" alt=""><span><b>Usserschwyz Athletics</b><small>Leichtathletik · Sprint &amp; Sprung</small></span></a><button class="menu-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav class="menu" aria-label="Hauptnavigation">${NAV.map(([h, t, k]) => `<a href="${h}"${k === page ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav></div></div></header>`;
-const footer = () => `<footer id="site-footer" class="site"><div class="wrap"><div class="foot-grid"><div><a class="brand" href="/"><img class="logo" src="/assets/logo-160.png" width="48" height="48" alt=""><span><b>Usserschwyz Athletics</b><small>seit 2013</small></span></a><p>Leichtathletikverein in Ausserschwyz für leistungsorientierte Athletinnen und Athleten, in Sprint und Sprung.</p></div><div><h2 class="foot-h">Seiten</h2><ul>${NAV.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join('')}</ul></div><div><h2 class="foot-h">Folge uns</h2><ul><li><a href="https://www.instagram.com/${S.contact.instagram}/" target="_blank" rel="noopener">Instagram @${S.contact.instagram}</a></li><li><a href="mailto:${S.contact.email}">${S.contact.email}</a></li></ul></div></div><div class="foot-bottom"><span>© ${new Date().getFullYear()} Usserschwyz Athletics</span><span><a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a> · <a href="/admin">Login</a></span></div></div></footer>`;
+const footer = () => `<footer id="site-footer" class="site"><div class="wrap"><div class="foot-grid"><div><a class="brand" href="/"><img class="logo" src="/assets/logo-160.png" width="48" height="48" alt=""><span><b>Usserschwyz Athletics</b><small>seit 2013</small></span></a><p>Leichtathletikverein in Ausserschwyz für leistungsorientierte Athletinnen und Athleten, in Sprint und Sprung.</p></div><div><h2 class="foot-h">Seiten</h2><ul>${NAV.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join('')}</ul></div><div><h2 class="foot-h">Folgt uns</h2><ul><li><a href="https://www.instagram.com/${S.contact.instagram}/" target="_blank" rel="noopener">Instagram @${S.contact.instagram}</a></li><li><a href="mailto:${S.contact.email}">${S.contact.email}</a></li></ul></div></div><div class="foot-bottom"><span>© Usserschwyz Athletics</span><span><a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a> · <a href="/admin">Login</a></span></div></div></footer>`;
 
 // ---------- Profilseiten ----------
 const head = (title, desc, url, image) => `<!doctype html>

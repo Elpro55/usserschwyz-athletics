@@ -11,14 +11,17 @@ export function newsUrl(item) {
 
 export async function readNews(env) {
   const raw = await env.UA_DATA.get('news');
-  return raw ? JSON.parse(raw) : [];
+  return raw ? JSON.parse(raw).map((n) => ({ ...n, text: timePoint(n.text) })) : [];
 }
+
+// Zeiten überall gleich schreiben wie in den Profilen: 9:35,1 wird zu 9:35.1
+const timePoint = (s) => String(s || '').replace(/(\d:\d\d),(\d)/g, '$1.$2');
 
 // Prüft Titel, Text, Datum und Ort
 export function cleanNews(b) {
   return {
     title: String(b.title || '').trim().slice(0, 160),
-    text: String(b.text || '').trim().slice(0, 4000),
+    text: timePoint(b.text).trim().slice(0, 4000),
     date: /^\d{4}-\d{2}-\d{2}$/.test(b.date || '') ? b.date : new Date().toISOString().slice(0, 10),
     place: String(b.place || '').trim().slice(0, 80)
   };

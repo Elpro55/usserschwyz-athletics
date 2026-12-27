@@ -28,11 +28,13 @@
     var chips = Array.prototype.slice.call(document.querySelectorAll('#group-chips .chip'));
     var search = $('athlete-search'), cards = Array.prototype.slice.call(grid.querySelectorAll('.athlete')), heads = Array.prototype.slice.call(grid.querySelectorAll('.group-head'));
     var active = 'alle';
-    var plain = function (s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\s]/g, ''); };
+    var plain = function (s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\s-]/g, ''); };
     var filter = function () {
-      var q = plain(search.value.trim()), n = 0, per = {};
+      // Jedes Wort muss vorkommen, die Reihenfolge ist egal. «100 m» zählt als ein Wort.
+      var words = search.value.replace(/(\d)\s+(?=m\b)/gi, '$1').split(/[\s,-]+/).map(plain).filter(Boolean), n = 0, per = {};
       cards.forEach(function (c) {
-        var show = (active === 'alle' || c.dataset.group === active) && (!q || plain(c.dataset.search).indexOf(q) >= 0);
+        var text = plain(c.dataset.search);
+        var show = (active === 'alle' || c.dataset.group === active) && words.every(function (w) { return text.indexOf(w) >= 0; });
         c.hidden = !show; if (show) { n++; per[c.dataset.group] = (per[c.dataset.group] || 0) + 1; }
       });
       heads.forEach(function (h) { h.hidden = !per[h.dataset.group]; h.querySelector('span').textContent = per[h.dataset.group] || ''; });
@@ -130,6 +132,18 @@
       t.appendChild(el('span', 'more', 'Weiterlesen'));
       a.appendChild(t); news.appendChild(a);
     });
+  });
+
+  // ---------- Neuste Berichte auf der Startseite: nur Datum und Titel, keine Fotos ----------
+  var latest = $('latest-news');
+  if (latest) getList('/api/news').then(function (list) {
+    if (!list.length) return;
+    list.slice(0, 3).forEach(function (item) {
+      var li = el('li'), link = el('a', null, item.title), time = el('time', null, longDate(item.date));
+      link.href = item.url; time.setAttribute('datetime', item.date || '');
+      li.appendChild(time); li.appendChild(link); latest.appendChild(li);
+    });
+    $('berichte').hidden = false;
   });
 
   // ---------- Instagram: lädt erst nach einem Klick ----------

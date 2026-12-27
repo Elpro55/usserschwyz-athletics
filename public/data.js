@@ -52,7 +52,7 @@ window.SITE = {
         [2024, 'Schweizer Hallenmeisterschaft U16', 'Bronze, 1000 m'],
         [null, 'Kantonalrekorde', 'in mehreren Disziplinen']
       ],
-      bio: 'Ich mache seit neun Jahren Leichtathletik. Mir macht das Rennen Spass, und ich mag harte Trainings. Nächstes Jahr will ich ein gutes Resultat am EYOF 2027 und Gold an der Schweizer Meisterschaft.' },
+      bio: 'Ich mache seit neun Jahren Leichtathletik. Mir macht das Rennen Spass, und ich mag harte Trainings. 2027 will ich ein gutes Resultat am EYOF und Gold an der Schweizer Meisterschaft.' },
     { name: 'Pauline Vial', club: 'ETV Schindellegi', groups: ['Sprint'], wa: 'pauline-vial-15197227',
       photo: 'img/pauline-vial.jpg',
       pbs: [['100 m Hürden (U18)', '14.54'], ['100 m', '12.62'], ['200 m', '27.15']],

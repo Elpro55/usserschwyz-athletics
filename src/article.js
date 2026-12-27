@@ -35,7 +35,7 @@ export async function articlePage(request, env, slug) {
     TITLE: esc(item.title), DESC: esc(desc), URL: SITE + path, OGIMAGE: SITE + (item.image || '/assets/og-image.jpg'),
     JSONLD: JSON.stringify(ld).replace(/</g, '\\u003c'),
     ISO: esc(item.date), DATE: esc(longDate(item.date) + (item.place ? ', ' + item.place : '')),
-    IMAGE: item.image ? `<img class="article-img" src="${esc(item.image)}" alt="${esc(item.title)}">` : '',
+    IMAGE: item.image ? `<img class="article-img" src="${esc(item.image)}" alt="Foto zum Bericht: ${esc(item.title)}">` : '',
     TEXT: paragraphs.map((p) => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('\n        '),
     MORE: others.length ? `<aside class="article-more"><h2 class="h2s">Weitere News</h2><ul>${others.map((n) => `<li><a href="${newsUrl(n)}">${esc(n.title)}</a><span>${esc(longDate(n.date))}</span></li>`).join('')}</ul></aside>` : ''
   };
