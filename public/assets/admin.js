@@ -88,8 +88,8 @@
     newsItems.sort(function (a, b) { return (b.date || '').localeCompare(a.date || '') || b.created - a.created; });
     newsItems.forEach(function (n) {
       var row = document.createElement('div'); row.className = 'list-item';
-      var left = document.createElement('div'); left.innerHTML = '<b></b><br><small></small>';
-      left.querySelector('b').textContent = n.title;
+      var left = document.createElement('div'); left.innerHTML = '<b><a target="_blank"></a></b><br><small></small>';
+      var la = left.querySelector('a'); la.textContent = n.title; la.href = n.url;
       left.querySelector('small').textContent = n.date.split('-').reverse().map(Number).join('.') + (n.place ? ', ' + n.place : '');
       var acts = document.createElement('div'); acts.className = 'actions';
       var edit = document.createElement('button'); edit.className = 'btn danger'; edit.type = 'button'; edit.textContent = 'Bearbeiten';

@@ -1,5 +1,7 @@
 User-agent: *
 Disallow: /admin
+Disallow: /artikel
 Disallow: /api/
 
 Sitemap: https://usserschwyz-athletics.com/sitemap.xml
+Sitemap: https://usserschwyz-athletics.com/news/sitemap.xml

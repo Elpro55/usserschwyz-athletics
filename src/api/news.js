@@ -2,6 +2,13 @@
 // POST /api/news  (Admin)   -> neue News { title, date, place, text, image? (data:URL) }
 import { isAdmin, noStore, kvMissing, kvError, unauthorized } from './_auth.js';
 
+// Adresse eines Beitrags: /news/titel-des-beitrags-1a2b3c4d (gefunden wird er über die acht Zeichen am Schluss)
+export function newsUrl(item) {
+  const slug = item.title.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 70).replace(/-$/, '');
+  return '/news/' + (slug ? slug + '-' : '') + item.id.slice(0, 8);
+}
+
 export async function readNews(env) {
   const raw = await env.UA_DATA.get('news');
   return raw ? JSON.parse(raw) : [];
@@ -31,7 +38,7 @@ export async function onRequestGet({ env }) {
   if (kvMissing(env)) return Response.json([], { headers: noStore() });
   const list = await readNews(env);
   list.sort((a, b) => (b.date || '').localeCompare(a.date || '') || b.created - a.created);
-  return Response.json(list, { headers: { 'Cache-Control': 'public, max-age=30' } });
+  return Response.json(list.map((n) => ({ ...n, url: newsUrl(n) })), { headers: { 'Cache-Control': 'public, max-age=30' } });
 }
 
 export async function onRequestPost({ request, env }) {
@@ -54,5 +61,5 @@ export async function onRequestPost({ request, env }) {
   const list = await readNews(env);
   list.push(item);
   await env.UA_DATA.put('news', JSON.stringify(list));
-  return Response.json(item, { status: 201, headers: noStore() });
+  return Response.json({ ...item, url: newsUrl(item) }, { status: 201, headers: noStore() });
 }

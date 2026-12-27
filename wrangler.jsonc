@@ -7,7 +7,7 @@
     "directory": "./public",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": ["/api/*", "/news/*"]
   },
   // Speicher für Termine, News und Instagram (Namespace "ua-data")
   "kv_namespaces": [{ "binding": "UA_DATA", "id": "eb44a99cdcb2439eaf88649bf467f4c7" }],

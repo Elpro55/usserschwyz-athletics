@@ -87,9 +87,11 @@
   });
 
   // ---------- Fotos auf der Startseite (aus dem Admin-Bereich) ----------
+  // Diese Fotos bleiben gespeichert, erscheinen aber nicht auf der Startseite (Kickoff Regionalkader)
+  var HIDDEN_PHOTOS = ['342e36d9-febf-42ca-a3a2-271a95490ff7'];
   var strip = $('photo-strip');
   if (strip) getList('/api/gallery').then(function (list) {
-    list = list.filter(function (p) { return p && typeof p.url === 'string'; });
+    list = list.filter(function (p) { return p && typeof p.url === 'string' && HIDDEN_PHOTOS.indexOf(p.id) < 0; });
     if (!list.length) return;
     list.forEach(function (p, i) {
       var f = el('figure'), im = el('img');
@@ -119,11 +121,13 @@
     $('news-empty').hidden = list.length > 0;
     list.forEach(function (item) {
       var a = el('article', 'news-card');
-      if (item.image) { var m = el('div', 'media'), im = el('img'); im.src = item.image; im.alt = item.title || ''; im.loading = 'lazy'; m.appendChild(im); a.appendChild(m); }
+      if (item.image) { var m = el('div', 'media'), im = el('img'); im.src = item.image; im.alt = ''; im.loading = 'lazy'; m.appendChild(im); a.appendChild(m); }
       var t = el('div', 'txt'), time = el('time', null, longDate(item.date) + (item.place ? ', ' + item.place : ''));
       time.setAttribute('datetime', item.date || '');
-      t.appendChild(time); t.appendChild(el('h2', null, item.title));
-      String(item.text || '').split(/\n{2,}/).forEach(function (p) { t.appendChild(el('p', null, p)); });
+      t.appendChild(time);
+      var h = el('h2'), link = el('a', null, item.title); link.href = item.url; h.appendChild(link); t.appendChild(h);
+      t.appendChild(el('p', 'teaser', String(item.text || '').split(/\n{2,}/)[0]));
+      t.appendChild(el('span', 'more', 'Weiterlesen'));
       a.appendChild(t); news.appendChild(a);
     });
   });

@@ -2,7 +2,7 @@
 //                                  image fehlt = Bild bleibt, null = Bild weg, data:URL = neues Bild
 // DELETE /api/news/:id  (Admin) -> News löschen
 import { isAdmin, noStore, kvMissing, kvError, unauthorized } from './_auth.js';
-import { readNews, cleanNews, storeImage } from './news.js';
+import { readNews, cleanNews, storeImage, newsUrl } from './news.js';
 
 const imageKey = (item) => (item.image ? 'img:' + item.image.split('/').pop() : null);
 
@@ -29,7 +29,7 @@ export async function onRequestPut({ request, env, params }) {
   Object.assign(item, fields, { image });
   await env.UA_DATA.put('news', JSON.stringify(list));
   if (oldKey && image !== '/api/img/' + oldKey.slice(4)) await env.UA_DATA.delete(oldKey);
-  return Response.json(item, { headers: noStore() });
+  return Response.json({ ...item, url: newsUrl(item) }, { headers: noStore() });
 }
 
 export async function onRequestDelete({ request, env, params }) {

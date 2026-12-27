@@ -1,5 +1,5 @@
 // Worker für usserschwyz-athletics.com
-// /api/* wird hier beantwortet, alles andere kommt aus dem Ordner public/.
+// /api/* und die einzelnen News-Beiträge (/news/…) werden hier beantwortet, alles andere kommt aus dem Ordner public/.
 import * as login from './api/login.js';
 import * as news from './api/news.js';
 import * as newsItem from './api/news-item.js';
@@ -7,6 +7,7 @@ import * as img from './api/img.js';
 import * as insta from './api/insta.js';
 import * as events from './api/events.js';
 import * as gallery from './api/gallery.js';
+import { articlePage } from './article.js';
 import * as galleryImage from './api/gallery-image.js';
 
 function pick(mod, method) {
@@ -38,6 +39,7 @@ export default {
         return Response.json({ error: 'Serverfehler.' }, { status: 500 });
       }
     }
+    if (path.startsWith('/news/')) return articlePage(request, env, path.slice(6));
     if (path.startsWith('/api/')) return Response.json({ error: 'Nicht gefunden.' }, { status: 404 });
     return env.ASSETS.fetch(request);
   }
