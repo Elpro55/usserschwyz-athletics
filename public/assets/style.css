@@ -590,12 +590,7 @@ a.group:hover{background:#A30D26}
 .coach+.coach{margin-top:52px;padding-top:52px;border-top:1px solid #D3D8E0}
 .coach-role+.coach-facts{margin-top:0}
 
-/* Partnerseite: Erfolge und Listen */
-.proof{list-style:none;margin:0;padding:0;border-top:1px solid #D3D8E0}
-.proof li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 24px;padding:14px 0;border-bottom:1px solid #D3D8E0;line-height:1.55}
-.proof a{font-weight:600;color:#14213D}
-.proof span{color:#334155}
+/* Partnerseite: Listen */
 .give-get ul{margin:14px 0 0;padding-left:20px;font-size:18px;line-height:1.5;color:#334155}
 .give-get li{margin-bottom:8px}
 .give-get li::marker{color:#C8102E}
-@media (max-width:640px){.proof li{grid-template-columns:1fr}}
