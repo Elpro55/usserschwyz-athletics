@@ -8,7 +8,7 @@ vm.runInNewContext(fs.readFileSync(new URL('../public/data.js', import.meta.url)
 const S = win.SITE;
 const problems = [];
 const mark = /^(\d+:)?\d{1,2}\.\d{2}$|^\d+:\d{2}$|^\d+\.\d{2} m$/;        // 11.59 · 2:11.48 · 2:53 · 1.80 m
-const result = /^$|^(\d× )?(Gold|Silber|Bronze|Medaille|Final|Qualifikation|Teilnahme|Mitglied|\d+\. Rang|in mehreren Disziplinen)(, .+)?$/;
+const result = /^$|^(\d× )?(Auszeichnung|Aufnahme|Gold|Silber|Bronze|Medaille|Final|Qualifikation|Teilnahme|Mitglied|\d+\. Rang|in mehreren Disziplinen)(, .+)?$/;
 
 for (const a of S.athletes) {
   const bad = (m) => problems.push(`${a.name}: ${m}`);

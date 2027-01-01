@@ -78,6 +78,45 @@ window.SITE = {
         [2026, 'Schweizer Meisterschaft U18', 'Qualifikation, Hochsprung']
       ],
       bio: 'Ich betreibe seit acht Jahren Leichtathletik und habe mich 2025 auf den Hochsprung spezialisiert. Mir gefällt besonders die Herausforderung, immer grössere Höhen zu schaffen und meine Technik zu verbessern.' },
+    { name: 'Jan Drabik', club: 'KTV Altendorf', groups: ['Sprung'], wa: 'jan-drabik-15017539',
+      photo: 'img/jan-drabik.jpg',
+      pbs: [['Hochsprung', '2.09 m'], ['Dreisprung', '14.38 m'], ['Weitsprung', '6.90 m']],
+      wins: [
+        [2025, 'Schweizer Hallenmeisterschaft Aktive', 'Gold, Hochsprung'],
+        [2024, 'Schweizer Meisterschaft U20', 'Gold, Hochsprung'],
+        [2024, 'Schweizer Hallenmeisterschaft U20', 'Gold, Hochsprung'],
+        [2023, 'EYOF, Maribor', '5. Rang, Hochsprung'],
+        [2023, 'Schweizer Meisterschaft U18', '2× Gold, Hoch- und Dreisprung'],
+        [2023, 'Schweizer Hallenmeisterschaft U18', '2× Gold, Hoch- und Dreisprung'],
+        [2022, 'Schweizer Meisterschaft U18', '3× Gold, Hoch-, Drei- und Weitsprung'],
+        [2022, 'Schweizer Hallenmeisterschaft U18', '2× Gold, Hoch- und Dreisprung'],
+        [2021, 'Schweizer Meisterschaft U16', '3× Gold, Hoch-, Drei- und Weitsprung']
+      ],
+      bio: 'Ich mache leistungsorientiert Leichtathletik, seit ich 14 bin. In den letzten zwei Jahren war ich verletzt, kämpfe mich jetzt aber zurück nach oben.' },
+    { name: 'Samuel Drabik', club: 'KTV Altendorf', groups: ['Sprung'],
+      photo: 'img/samuel-drabik.jpg',
+      pbs: [['Hochsprung', '1.80 m'], ['Dreisprung', '12.21 m'], ['100 m Hürden', '14.51']],
+      wins: [
+        [2025, 'Schweizer Meisterschaft U16', 'Gold, Dreisprung'],
+        [2023, 'Kantonalrekord U14 im Hochsprung', '']
+      ],
+      bio: 'Mein Bruder Jan hat mich zur Leichtathletik gebracht, und durch ihn fand auch ich meine Leidenschaft für den Sport. Mir gefällt, dass man bei jedem Sprung und jedem Versuch mental voll dabei sein muss.' },
+    { name: 'Jana Kälin', club: 'STV Pfäffikon-Freienbach', groups: ['Sprung'],
+      photo: 'img/jana-kaelin.jpg',
+      pbs: [['Hochsprung', '1.60 m'], ['Weitsprung', '5.28 m']],
+      wins: [
+        [2026, 'Einkampfmeisterschaft U20', '1. Rang, Hochsprung'],
+        [2025, 'Eidgenössisches Turnfest', 'Auszeichnung, Vierkampf'],
+        [2024, 'Kantonalturnfest U18', '2. Rang, Vierkampf']
+      ],
+      bio: 'Ich mache Leichtathletik, weil es mir einfach Spass macht. Ich trainiere gerne, möchte mich immer wieder ein bisschen verbessern und neue Erfahrungen sammeln. Mein Ziel ist es, dranzubleiben, Gas zu geben und weiterzumachen, solange es mir Freude bereitet.' },
+    { name: 'Miro Meier', club: 'STV Wollerau-Bäch', groups: ['Sprung'],
+      photo: 'img/miro-meier.jpg',
+      pbs: [['Hochsprung', '1.73 m'], ['Weitsprung', '5.85 m'], ['800 m', '2:39']],
+      wins: [
+        [2026, 'Kader', 'Aufnahme']
+      ],
+      bio: 'Ich liebe es, mich zu bewegen. Hochsprung hatte ich schon immer gern, und Leichtathletik macht mir riesigen Spass. Ich möchte immer höher springen und bin sehr motiviert, mich zu verbessern.' },
     { name: 'Tim Bürgi', club: 'STV Pfäffikon-Freienbach', groups: ['Sprung'],
       photo: 'img/tim-buergi.jpg',
       pbs: [['Hochsprung', '1.75 m'], ['Weitsprung', '5.98 m'], ['100 m', '11.59']],
