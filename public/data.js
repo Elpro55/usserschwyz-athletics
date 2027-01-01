@@ -114,7 +114,7 @@ window.SITE = {
       photo: 'img/miro-meier.jpg',
       pbs: [['Hochsprung', '1.73 m'], ['Weitsprung', '5.85 m'], ['800 m', '2:39']],
       wins: [
-        [2026, 'Kader', 'Aufnahme']
+        [2026, 'Regionalkader', 'Aufnahme']
       ],
       bio: 'Ich liebe es, mich zu bewegen. Hochsprung hatte ich schon immer gern, und Leichtathletik macht mir riesigen Spass. Ich möchte immer höher springen und bin sehr motiviert, mich zu verbessern.' },
     { name: 'Tim Bürgi', club: 'STV Pfäffikon-Freienbach', groups: ['Sprung'],
